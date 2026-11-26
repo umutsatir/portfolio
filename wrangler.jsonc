@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat: process.env is filled from vars/secrets (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, MAINNET_RPC_URL)
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/blog", "/blog/*"]
+  },
+  "routes": [
+    { "pattern": "umutsatir.dev", "custom_domain": true },
+    { "pattern": "blog.umutsatir.dev", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

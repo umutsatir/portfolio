@@ -1,11 +1,19 @@
-import { useState, type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { P, css } from "../lib/ui";
 import { SITE_URL } from "../lib/config";
 
 const PAPER = "position:relative;min-height:100vh;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(var(--dots) 1.3px,transparent 1.7px);background-size:24px 24px";
 
+// The theme lives on <html data-theme> (set before paint in index.html). The prerendered HTML is light;
+// the server snapshot keeps hydration in step, then the real value takes over.
+const subscribeTheme = (cb: () => void) => {
+  const o = new MutationObserver(cb);
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => o.disconnect();
+};
+
 function ThemeToggle() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
+  const theme = useSyncExternalStore(subscribeTheme, () => document.documentElement.dataset.theme || "light", () => "light");
   const dark = theme === "dark";
   const flip = () => {
     const next = dark ? "light" : "dark";
@@ -15,7 +23,6 @@ function ThemeToggle() {
     } catch {
       /* private mode: the choice just won't persist */
     }
-    setTheme(next);
   };
   return (
     <button

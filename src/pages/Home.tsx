@@ -205,6 +205,16 @@ export default function Home() {
     return () => removeEventListener("resize", close);
   }, []);
 
+  // Arriving with #section (old /about, /contact, /work/... links are 301'd to /#about etc.):
+  // the page renders after load, so the browser's own anchor jump misses. Scroll, then drop the hash.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    requestAnimationFrame(() => el.scrollIntoView());
+  }, []);
+
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setMenu(false);

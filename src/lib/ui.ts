@@ -47,6 +47,8 @@ export function css(s: string): CSSProperties {
 let sheet: CSSStyleSheet | null = null;
 const pseudoCache = new Map<string, string>();
 let counter = 0;
+/** Server render: rules are collected here instead of a live sheet (see takePseudoCss). */
+const ssrRules: string[] = [];
 
 function important(s: string): string {
   return splitDecls(s)
@@ -58,16 +60,32 @@ function pseudoClass(pseudo: string, text: string): string {
   const key = pseudo + "|" + text;
   const hit = pseudoCache.get(key);
   if (hit) return hit;
-  if (!sheet) {
-    const el = document.createElement("style");
-    el.setAttribute("data-pseudo", "");
-    document.head.appendChild(el);
-    sheet = el.sheet as CSSStyleSheet;
-  }
   const cls = "scp" + (counter++).toString(36);
-  sheet.insertRule(`.${cls}:${pseudo}{${important(text)}}`, sheet.cssRules.length);
+  const rule = `.${cls}:${pseudo}{${important(text)}}`;
+  if (typeof document === "undefined") ssrRules.push(rule);
+  else {
+    if (!sheet) {
+      const el = document.createElement("style");
+      el.setAttribute("data-pseudo", "");
+      document.head.appendChild(el);
+      sheet = el.sheet as CSSStyleSheet;
+    }
+    sheet.insertRule(rule, sheet.cssRules.length);
+  }
   pseudoCache.set(key, cls);
   return cls;
+}
+
+/**
+ * Prerender only: returns the hover/active rules generated since the last call and restarts the class
+ * counter, so each page's class names come out in the same order the browser will generate them.
+ */
+export function takePseudoCss(): string {
+  const out = ssrRules.join("");
+  ssrRules.length = 0;
+  pseudoCache.clear();
+  counter = 0;
+  return out;
 }
 
 export type Pseudo = { h?: string; a?: string };

@@ -6,12 +6,14 @@
  *    any path, which Google reports as duplicates / soft 404s); everything else is a real 404,
  *  - every real page gets its <title>, description, canonical, Open Graph/Twitter tags and JSON-LD
  *    in the HTML itself, so crawlers and link previews see them without running JS.
+ *  - each host gets its own robots.txt and sitemap.xml.
  * The real pages and their metadata are dist/seo.json, generated at build time (shared/seo.ts).
+ * HTML is prerendered (scripts/prerender.mjs): dist/index.html is the site, dist/_blog/* the blog.
  * The /api handlers are the same Web-standard (Request) => Response functions used in dev.
  */
 import * as sign from "../api/sign.js";
 import * as signatures from "../api/signatures.js";
-import { headTags, type Page } from "../shared/seo.js";
+import { headTags, robotsTxt, sitemapXml, type Page } from "../shared/seo.js";
 
 type Handler = (request: Request) => Promise<Response>;
 const API: Record<string, Partial<Record<string, Handler>>> = { sign, signatures };
@@ -38,6 +40,19 @@ function knownPages(env: Env, origin: string): Promise<Record<string, Page>> {
 
 const redirect = (to: string, status = 301) => new Response(null, { status, headers: { Location: to } });
 
+/**
+ * Addresses from earlier versions of the site, now sections of the one-page home:
+ * v2 had /about, /contact, /work/<slug>; v1 (Next.js) had /en|tr/about, /projects/<slug>.
+ * Also /index.html -> / (the asset handler would answer a temporary 307).
+ * Returns the new path, or null when the path is not a legacy one.
+ */
+function legacyPath(path: string): string | null {
+  const p = path.replace(/\/index\.html$/, "/").replace(/^\/(en|tr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  const m = /^\/(about|contact)$/.exec(p) ?? /^\/(work|projects)(?:\/.*)?$/.exec(p);
+  if (m) return `/#${m[1] === "projects" ? "work" : m[1]}`;
+  return p === "/" && path !== "/" ? "/" : null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -53,6 +68,11 @@ export default {
       return redirect(`https://${BLOG}${url.pathname.slice(5) || "/"}${url.search}`, 308);
     }
 
+    if (url.hostname === ROOT || local) {
+      const to = legacyPath(url.pathname);
+      if (to) return redirect(`${url.origin}${to}`);
+    }
+
     const m = /^\/api\/([a-z0-9-]+)$/.exec(url.pathname);
     if (m) {
       const mod = API[m[1]];
@@ -62,7 +82,15 @@ export default {
       return handler(request);
     }
 
-    const res = await env.ASSETS.fetch(request);
+    if (url.pathname === "/robots.txt") {
+      return new Response(robotsTxt(url.hostname), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
+    if (url.pathname === "/sitemap.xml") {
+      const xml = sitemapXml(await knownPages(env, url.origin), url.hostname);
+      return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+    }
+
+    let res = await env.ASSETS.fetch(request);
     if (!(res.headers.get("content-type") ?? "").includes("text/html")) return res;
 
     // An HTML response: either a real page or the SPA fallback for an unknown path.
@@ -72,6 +100,13 @@ export default {
     const canonical = `https://${url.hostname}${url.pathname}`;
     const page = (await knownPages(env, url.origin))[canonical];
     if (local && !page) return res;
+
+    // The blog's prerendered HTML: the post's own file, or the list page (whose router shows the
+    // list for unknown paths too) as the body of a 404.
+    if (url.hostname === BLOG) {
+      const file = page && url.pathname !== "/" ? `/_blog${url.pathname}` : "/_blog/";
+      res = await env.ASSETS.fetch(new Request(`${url.origin}${file}`, request));
+    }
 
     if (!page) {
       const notFound = new Response(res.body, { status: 404, headers: res.headers });

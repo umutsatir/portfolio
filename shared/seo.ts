@@ -104,13 +104,17 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
   return pages;
 }
 
-export function sitemapXml(pages: Record<string, Page>): string {
+/** Sitemap for one host: its indexable pages. */
+export function sitemapXml(pages: Record<string, Page>, host: string): string {
   const urls = Object.entries(pages)
-    .filter(([, p]) => !p.noindex)
+    .filter(([loc, p]) => !p.noindex && new URL(loc).hostname === host)
     .map(([loc, p]) => `  <url><loc>${loc}</loc>${p.published ? `<lastmod>${p.published}</lastmod>` : ""}</url>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
+
+/** robots.txt for one host, pointing at that host's own sitemap. */
+export const robotsTxt = (host: string) => `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${host}/sitemap.xml\n`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

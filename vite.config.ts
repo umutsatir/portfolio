@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { buildPages, sitemapXml } from "./shared/seo.ts";
+import { buildPages } from "./shared/seo.ts";
 import mdx from "@mdx-js/rollup";
 import rehypeShiki from "@shikijs/rehype";
 import remarkFrontmatter from "remark-frontmatter";
@@ -53,9 +53,9 @@ function field(src: string, key: string): string | undefined {
 }
 
 /**
- * Emits dist/seo.json (title, description, Open Graph, JSON-LD per real page) and dist/sitemap.xml,
- * from shared/seo.ts plus one entry per src/content/posts/*.mdx. The Cloudflare worker serves only these
- * URLs with 200 and injects their <head> tags; any other path gets a 404.
+ * Emits dist/seo.json (title, description, Open Graph, JSON-LD per real page) from shared/seo.ts plus one
+ * entry per src/content/posts/*.mdx. The Cloudflare worker serves only these URLs with 200, injects their
+ * <head> tags, and builds each host's robots.txt and sitemap.xml from it; any other path gets a 404.
  */
 function seo(): Plugin {
   return {
@@ -74,9 +74,7 @@ function seo(): Plugin {
             date: field(src, "date")?.slice(0, 10),
           };
         });
-      const pages = buildPages(posts);
-      this.emitFile({ type: "asset", fileName: "seo.json", source: JSON.stringify(pages) });
-      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(pages) });
+      this.emitFile({ type: "asset", fileName: "seo.json", source: JSON.stringify(buildPages(posts)) });
     },
   };
 }

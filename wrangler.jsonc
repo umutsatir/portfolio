@@ -15,7 +15,10 @@
   },
   "routes": [
     { "pattern": "umutsatir.dev", "custom_domain": true },
-    { "pattern": "blog.umutsatir.dev", "custom_domain": true }
+    { "pattern": "blog.umutsatir.dev", "custom_domain": true },
+    // www variants: the worker 301s them to the apex / blog host.
+    { "pattern": "www.umutsatir.dev", "custom_domain": true },
+    { "pattern": "www.blog.umutsatir.dev", "custom_domain": true }
   ],
   "observability": { "enabled": true }
 }

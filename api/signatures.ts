@@ -20,7 +20,8 @@ export async function GET(request: Request) {
     if (!isAddress(addr)) return Response.json({ error: "bad_address" }, { status: 400 });
     try {
       return Response.json({ signed: await hasSignature(addr) }, { headers: { "Cache-Control": "no-store" } });
-    } catch {
+    } catch (err) {
+      console.error("GET /api/signatures?address failed:", err);
       return Response.json({ error: "unavailable" }, { status: 503 });
     }
   }
@@ -39,7 +40,8 @@ export async function GET(request: Request) {
     // a note that is not allowed (e.g. stored before a word was added to the list) is simply not shown
     const out = items.map(({ address, ens, note, signed_at }) => ({ address, ens, note: note && !isProfane(note) ? note : null, signed_at }));
     return Response.json({ total, items: out }, { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } });
-  } catch {
+  } catch (err) {
+    console.error("GET /api/signatures failed:", err);
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
 }

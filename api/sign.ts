@@ -35,7 +35,8 @@ export async function POST(request: Request) {
   try {
     const { row, created } = await insertSignature({ address: lower, ens, note, message, signature, ens_checked_at: new Date().toISOString() });
     return json({ ok: true, created, signer: row }, created ? 201 : 200);
-  } catch {
+  } catch (err) {
+    console.error("POST /api/sign failed:", err);
     return json({ error: "unavailable" }, 503);
   }
 }

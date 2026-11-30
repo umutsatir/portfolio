@@ -10,7 +10,8 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/blog", "/blog/*"]
+    // Every request goes through the worker first: https/www redirects, real 404s, canonical tags.
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "umutsatir.dev", "custom_domain": true },

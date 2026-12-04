@@ -16,7 +16,7 @@
   "routes": [
     { "pattern": "umutsatir.dev", "custom_domain": true },
     { "pattern": "blog.umutsatir.dev", "custom_domain": true },
-    // www variants: the worker 301s them to the apex / blog host.
+    // www variants: these only create the DNS records; the zone's "www to non-www (301)" rule redirects them.
     { "pattern": "www.umutsatir.dev", "custom_domain": true },
     { "pattern": "www.blog.umutsatir.dev", "custom_domain": true }
   ],

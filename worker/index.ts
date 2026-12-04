@@ -1,7 +1,9 @@
 /**
  * Cloudflare Worker for umutsatir.dev + blog.umutsatir.dev.
  * Runs before static assets for every request (run_worker_first in wrangler.jsonc) so that:
- *  - http:// and www. are redirected to the one canonical origin,
+ *  - old URLs are 301'd to their current path,
+ * http:// -> https:// and www. -> bare host happen before the worker, in the Cloudflare zone
+ * ("Always Use HTTPS" and the "www to non-www (301)" redirect rule, which covers every www.* host).
  *  - only real pages answer 200 (the SPA fallback would otherwise serve index.html with 200 for
  *    any path, which Google reports as duplicates / soft 404s); everything else is a real 404,
  *  - every real page gets its <title>, description, canonical, Open Graph/Twitter tags and JSON-LD
@@ -63,14 +65,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
-
-    // One origin per site: https, no www. Legacy paths are resolved in the same hop, so e.g.
-    // http://www.umutsatir.dev/work/obscura is one 301 to https://umutsatir.dev/work, not a chain.
-    if (!local && (url.protocol === "http:" || url.hostname.startsWith("www."))) {
-      const host = url.hostname.replace(/^www\./, "");
-      const legacy = host === ROOT ? legacyPath(url.pathname) : null;
-      return redirect(legacy ? `https://${host}${legacy}` : `https://${host}${url.pathname}${url.search}`);
-    }
 
     // umutsatir.dev/blog/... -> blog.umutsatir.dev/...
     if (url.hostname === ROOT && /^\/blog(\/|$)/.test(url.pathname)) {

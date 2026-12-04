@@ -8,9 +8,10 @@ export const SITE = "https://umutsatir.dev";
 export const BLOG = "https://blog.umutsatir.dev";
 export const NAME = "Umut Satır";
 export const ROLE = "Blockchain & Fullstack Engineer";
-export const OG_IMAGE = `${SITE}/og.png`;
-/** Square image for Google's result thumbnail (it crops og.png's 1200x630 to a square, losing the photo). */
-export const PROFILE_IMAGE = `${SITE}/profile.jpg`;
+// ?v= changes the URL when the image changes, so LinkedIn, X and Google fetch it again instead of using their cache.
+export const OG_IMAGE = `${SITE}/og.png?v=2`;
+/** Square image for Google's result thumbnail (Google crops og.png's 1200x630 to a square). No personal photo on purpose. */
+export const PROFILE_IMAGE = `${SITE}/profile.jpg?v=2`;
 export const X_HANDLE = "@umut_satir";
 
 /** Profiles that are you. Google uses these to tie search results for your name together. */

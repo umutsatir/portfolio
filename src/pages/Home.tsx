@@ -398,7 +398,7 @@ export default function Home() {
           <div style={css("position:absolute;left:2%;bottom:0;width:min(52%,320px);padding:16px 20px;background:#b5efcf;border:3px solid #111;border-radius:99px;box-shadow:8px 8px 0 #111;transform:rotate(-3deg);animation:bob3 7s ease-in-out infinite 1.2s;display:flex;gap:10px;align-items:center;font-weight:700")}>
             <i style={css("width:14px;height:14px;border-radius:50%;background:#111")} />
             <span>
-              Software engineer @{" "}
+              Software developer @{" "}
               <a href="https://node101.io" target="_blank" {...P("font-weight:800;border-bottom:2px solid #111;transition:background .15s", { h: "background:#ffe680" })}>
                 node101
               </a>
@@ -469,7 +469,7 @@ export default function Home() {
                   </div>
                   <div style={css("margin-top:18px;font:800 32px/1 Syne,sans-serif;letter-spacing:-.04em")}>Umut Satır</div>
                   <div style={css("margin-top:6px;font:700 15px 'DM Sans',sans-serif")}>
-                    Software engineer @{" "}
+                    Software developer @{" "}
                     <a href="https://node101.io" target="_blank" {...P("font-weight:800;border-bottom:2px solid #111", { h: "background:#ffe680" })}>
                       node101
                     </a>

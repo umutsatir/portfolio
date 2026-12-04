@@ -58,7 +58,7 @@ export const projects: Project[] = [
       sections: [
         { label: '§01 · WHAT IT DOES', heading: 'A brain dump that sorts itself out.', body: 'Everything you type lands in an inbox. From there you triage tasks into an Eisenhower matrix: Do first, Schedule, Delegate or Eliminate. Drag a task into a quadrant, or click it to cycle through them.' },
         { label: '§02 · HOW IT\'S BUILT', heading: 'Native shell, web UI.', code: ['shell    Tauri 2 + Rust', 'ui       React 19 + Zustand', 'dnd      dnd-kit', 'storage  SQLite (local)'], body: 'Tauri gives a small native binary with a Rust backend, while the interface stays in React. Zustand holds UI state, dnd-kit handles drag and drop, and SQLite keeps tasks on disk with no cloud involved.' }] },
-    { num: '06', title: 'Cryptle', glyph: 'W', bg: '#ffffff', badge: '★ 1st place', event: 'ETHIstanbul · 2025 · team of 5', short: 'An on-chain Wordle with ETH staking. Won first place at ETHIstanbul 2025 with a five-person team.', tags: ['Solidity', 'dApp', 'Staking'], github: 'https://github.com/GTU-Blockchain/cryptle-ethistanbul-2025', hasCode: true, hasCase: false }
+    { num: '06', title: 'Cryptle', glyph: 'W', bg: '#ffffff', badge: '★ RISE Chain track · 1st', event: 'ETHIstanbul · 2025 · team of 5', short: 'An on-chain Wordle with ETH staking. Won the RISE Chain track at ETHIstanbul 2025 with a five-person team.', tags: ['Solidity', 'dApp', 'Staking'], github: 'https://github.com/GTU-Blockchain/cryptle-ethistanbul-2025', hasCode: true, hasCase: false }
 ];
 
 export type SkillGroup = { name: string; note: string; bg: string; line: "solid" | "dashed"; items: string[] };

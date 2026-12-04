@@ -41,16 +41,22 @@ function knownPages(env: Env, origin: string): Promise<Record<string, Page>> {
 const redirect = (to: string, status = 301) => new Response(null, { status, headers: { Location: to } });
 
 /**
- * Addresses from earlier versions of the site, now sections of the one-page home:
+ * Sections of the one-page home that also have their own path (umutsatir.dev/work etc.). They serve the
+ * home page, which scrolls to the section, with the home page as canonical: same content, one index entry.
+ */
+const SECTION_PATH = /^\/(about|work|experience|contact)$/;
+
+/**
+ * Addresses from earlier versions of the site, now home sections:
  * v2 had /about, /contact, /work/<slug>; v1 (Next.js) had /en|tr/about, /projects/<slug>.
  * Also /index.html -> / (the asset handler would answer a temporary 307).
- * Returns the new path, or null when the path is not a legacy one.
+ * Returns the new path, or null when the path is current (or not a legacy one).
  */
 function legacyPath(path: string): string | null {
   const p = path.replace(/\/index\.html$/, "/").replace(/^\/(en|tr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   const m = /^\/(about|contact)$/.exec(p) ?? /^\/(work|projects)(?:\/.*)?$/.exec(p);
-  if (m) return `/#${m[1] === "projects" ? "work" : m[1]}`;
-  return p === "/" && path !== "/" ? "/" : null;
+  const to = m ? `/${m[1] === "projects" ? "work" : m[1]}` : p === "/" ? "/" : null;
+  return to === path ? null : to;
 }
 
 export default {
@@ -59,7 +65,7 @@ export default {
     const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
 
     // One origin per site: https, no www. Legacy paths are resolved in the same hop, so e.g.
-    // http://www.umutsatir.dev/about is one 301 to https://umutsatir.dev/#about, not a chain.
+    // http://www.umutsatir.dev/work/obscura is one 301 to https://umutsatir.dev/work, not a chain.
     if (!local && (url.protocol === "http:" || url.hostname.startsWith("www."))) {
       const host = url.hostname.replace(/^www\./, "");
       const legacy = host === ROOT ? legacyPath(url.pathname) : null;
@@ -100,7 +106,8 @@ export default {
     if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
       return redirect(`${url.origin}${url.pathname.replace(/\/+$/, "")}${url.search}`);
     }
-    const canonical = `https://${url.hostname}${url.pathname}`;
+    const section = url.hostname === ROOT && SECTION_PATH.test(url.pathname);
+    const canonical = `https://${url.hostname}${section ? "/" : url.pathname}`;
     const page = (await knownPages(env, url.origin))[canonical];
     if (local && !page) return res;
 

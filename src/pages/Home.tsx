@@ -13,6 +13,9 @@ const SPRING = "cubic-bezier(.34,1.56,.64,1)";
 const MONO = "'JetBrains Mono',monospace";
 const rots = ["-3deg", "2deg", "-1.5deg", "3deg", "-2.5deg", "1deg"];
 const tabRot = [-1.5, 1, -1, 1.5];
+/** Section ids that have their own path (must match SECTION_PATH in worker/index.ts). */
+const SECTIONS = new Set<string>(navTabs.map(([id]) => id));
+const sectionHref = (id: string) => (SECTIONS.has(id) ? `/${id}` : "/");
 
 type Modal = null | "wallet" | "case";
 
@@ -205,19 +208,28 @@ export default function Home() {
     return () => removeEventListener("resize", close);
   }, []);
 
-  // Arriving with #section (old /about, /contact, /work/... links are 301'd to /#about etc.):
-  // the page renders after load, so the browser's own anchor jump misses. Scroll, then drop the hash.
+  // Sections have their own paths (/about, /work, ...; the worker serves this page for them).
+  // Arriving on one, or on an old /#section link: scroll there. Back/forward moves between sections.
   useEffect(() => {
-    const id = location.hash.slice(1);
-    const el = id && document.getElementById(id);
-    if (!el) return;
-    history.replaceState(null, "", location.pathname + location.search);
-    requestAnimationFrame(() => el.scrollIntoView());
+    const show = (smooth: boolean) => {
+      const id = location.pathname.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (el) el.scrollIntoView(smooth ? { behavior: "smooth" } : undefined);
+      else if (smooth) scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const hash = location.hash.slice(1);
+    if (hash && SECTIONS.has(hash)) history.replaceState(null, "", `/${hash}${location.search}`);
+    if (location.pathname !== "/") requestAnimationFrame(() => show(false));
+    const onPop = () => show(true);
+    addEventListener("popstate", onPop);
+    return () => removeEventListener("popstate", onPop);
   }, []);
 
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setMenu(false);
+    const path = sectionHref(id);
+    if (location.pathname !== path) history.pushState(null, "", path);
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
   };
 
@@ -242,7 +254,7 @@ export default function Home() {
 
       <header className="hdr" style={css("position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px clamp(14px,3vw,36px);pointer-events:none")}>
         <a
-          href="#top"
+          href="/"
           onClick={goTo("top")}
           {...P(
             `pointer-events:auto;flex:none;padding:8px 18px;background:#fff;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;font:800 21px Syne,sans-serif;letter-spacing:-.03em;color:#111;transform:rotate(-3deg);transition:transform .2s ${SPRING},box-shadow .2s,background .15s;--i:0`,
@@ -256,7 +268,7 @@ export default function Home() {
           {navTabs.map(([id, label], i) => (
             <a
               key={id}
-              href={"#" + id}
+              href={sectionHref(id)}
               onClick={goTo(id)}
               {...P(
                 `flex:none;padding:9px 16px;background:${active === id ? "#ffe680" : "#fff"};border:3px solid #111;border-radius:14px;box-shadow:3px 3px 0 #111;font:700 14px 'DM Sans',sans-serif;transform:${active === id ? "rotate(0deg) translateY(-2px)" : "rotate(" + tabRot[i] + "deg)"};transition:transform .2s ${SPRING},box-shadow .2s,background .15s`,
@@ -307,7 +319,7 @@ export default function Home() {
           {navTabs.map(([id, label], i) => (
             <a
               key={id}
-              href={"#" + id}
+              href={sectionHref(id)}
               onClick={goTo(id)}
               className="rise-t"
               style={css(`--i:${i};--s:60ms;display:flex;align-items:center;gap:10px;padding:16px 18px;background:${active === id ? "#ffe680" : "#fff"};border:3px solid #111;border-radius:22px;box-shadow:5px 5px 0 #111;font:800 clamp(19px,5.8vw,30px) Syne,sans-serif;letter-spacing:-.03em;rotate:${[-1.5, 1, -1, 1.5][i]}deg`)}
@@ -362,10 +374,10 @@ export default function Home() {
             </span>
           </p>
           <div className="rise-t" style={css("margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;--i:5")}>
-            <a href="#work" onClick={goTo("work")} data-magnet style={css("padding:16px 26px;background:#111;color:#fff;border-radius:99px;font-weight:700;font-size:16px;border:3px solid #111")}>
+            <a href="/work" onClick={goTo("work")} data-magnet style={css("padding:16px 26px;background:#111;color:#fff;border-radius:99px;font-weight:700;font-size:16px;border:3px solid #111")}>
               See my work ↓
             </a>
-            <a href="#contact" onClick={goTo("contact")} data-magnet style={css("padding:16px 26px;background:#fff;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font-weight:700;font-size:16px")}>
+            <a href="/contact" onClick={goTo("contact")} data-magnet style={css("padding:16px 26px;background:#fff;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font-weight:700;font-size:16px")}>
               Say hi
             </a>
           </div>
@@ -651,7 +663,7 @@ export default function Home() {
       </section>
       <footer style={css("max-width:1380px;margin:0 auto;padding:0 clamp(18px,4vw,52px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:700 13px 'JetBrains Mono',monospace")}>
         <span>© 2026 Umut Satır · umut.eth · built once, with intent</span>
-        <a href="#top" onClick={goTo("top")} style={css("border-bottom:2px solid #111")}>Back to top ↑</a>
+        <a href="/" onClick={goTo("top")} style={css("border-bottom:2px solid #111")}>Back to top ↑</a>
       </footer>
 
       {modal && (

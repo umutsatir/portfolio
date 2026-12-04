@@ -58,9 +58,12 @@ export default {
     const url = new URL(request.url);
     const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
 
-    // One origin per site: https, no www.
+    // One origin per site: https, no www. Legacy paths are resolved in the same hop, so e.g.
+    // http://www.umutsatir.dev/about is one 301 to https://umutsatir.dev/#about, not a chain.
     if (!local && (url.protocol === "http:" || url.hostname.startsWith("www."))) {
-      return redirect(`https://${url.hostname.replace(/^www\./, "")}${url.pathname}${url.search}`);
+      const host = url.hostname.replace(/^www\./, "");
+      const legacy = host === ROOT ? legacyPath(url.pathname) : null;
+      return redirect(legacy ? `https://${host}${legacy}` : `https://${host}${url.pathname}${url.search}`);
     }
 
     // umutsatir.dev/blog/... -> blog.umutsatir.dev/...

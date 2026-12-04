@@ -9,6 +9,8 @@ export const BLOG = "https://blog.umutsatir.dev";
 export const NAME = "Umut Satır";
 export const ROLE = "Blockchain & Fullstack Engineer";
 export const OG_IMAGE = `${SITE}/og.png`;
+/** Square image for Google's result thumbnail (it crops og.png's 1200x630 to a square, losing the photo). */
+export const PROFILE_IMAGE = `${SITE}/profile.jpg`;
 export const X_HANDLE = "@umut_satir";
 
 /** Profiles that are you. Google uses these to tie search results for your name together. */
@@ -37,7 +39,7 @@ const person = {
   name: NAME,
   alternateName: ["Umut Satir", "umutsatir"],
   url: `${SITE}/`,
-  image: `${SITE}/umut.webp`,
+  image: PROFILE_IMAGE,
   jobTitle: ROLE,
   description: "Blockchain and fullstack engineer building smart contracts, zero-knowledge circuits and backends.",
   worksFor: { "@type": "Organization", name: "node101", url: "https://node101.io" },
@@ -61,7 +63,8 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
         "@context": "https://schema.org",
         "@graph": [
           { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: NAME, publisher: { "@id": `${SITE}/#person` } },
-          { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: `${NAME} — ${ROLE}`, isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/#person` } },
+          { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: `${NAME} — ${ROLE}`, isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/#person` },
+            primaryImageOfPage: { "@type": "ImageObject", url: PROFILE_IMAGE, width: 1200, height: 1200 } },
           person,
         ],
       },

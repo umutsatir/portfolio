@@ -5,7 +5,7 @@ export type AboutWord = { t: string; bg: string; pre: string; after: string; d: 
 export const aboutWords: AboutWord[] = [
   { t: "blockchain", bg: "#b9defa", pre: "I'm Umut Satır, a ", after: " &", d: "Smart contracts in Solidity, ZK circuits in Noir, shipped to mainnet and testnets. I care about the boring parts: state, ordering, failure modes." },
   { t: "fullstack", bg: "#b5efcf", pre: " ", after: "", d: "Node, TypeScript, FastAPI and React. Backend-heavy by habit, but I build the whole thing so the product works end to end." },
-  { t: "node101", bg: "#ffe680", pre: " developer at ", after: "", d: "Software developer since 2025, building zero-knowledge and blockchain products close to the infrastructure layer." },
+  { t: "node101", bg: "#ffe680", pre: " engineer at ", after: "", d: "Software engineer since 2025, building zero-knowledge and blockchain products close to the infrastructure layer." },
   { t: "ETHIstanbul", bg: "#ffc7a1", pre: ". I won ", after: "", d: "First place at ETHIstanbul 2025 with Cryptle, an on-chain Wordle with ETH staking, built with a team of five." },
   { t: "ZK systems", bg: "#e4d9ff", pre: ", built ", after: "", d: "A capstone system with eligibility proven by a ZK-SNARK Merkle proof, because elections deserve secret ballots. 31 passing tests." },
   { t: "GTU Blockchain", bg: "#b5efcf", pre: " and co-founded ", after: ".", d: "Co-founded the community in 2022, led the software committee and served on the board." },
@@ -20,7 +20,7 @@ export const kv = [
 ];
 
 export const timeline = [
-  { year: "2025", title: "Software Developer @ node101", desc: "Web3 and zero-knowledge products, close to the infrastructure layer.", tag: "Current", bg: "#fff", tagBg: "#b5efcf" },
+  { year: "2025", title: "Software Engineer @ node101", desc: "Web3 and zero-knowledge products, close to the infrastructure layer.", tag: "Current", bg: "#fff", tagBg: "#b5efcf" },
   { year: "2025", title: "ETHIstanbul · 1st place", desc: "Won first place with Cryptle, an on-chain Wordle with ETH staking, built with a five-person team.", tag: "★ Winner", bg: "#fff", tagBg: "#ffe680" },
   { year: "2025", title: "Zero-knowledge certifications", desc: "Fundamentals of Zero-Knowledge Proofs (Cyfrin Updraft, 2025) and zkApp Developer (Mina Protocol Mesa Trailblazers, 2026).", tag: "Certified", bg: "#fff", tagBg: "#e4d9ff" },
   { year: "2024", title: "Software Developer @ XON", desc: "PHP backend: database design, API architecture, and large-scale system design for corporate projects.", tag: "Backend", bg: "#fff", tagBg: "#b9defa" },

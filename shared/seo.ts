@@ -48,7 +48,7 @@ const person = {
   nationality: "Turkish",
   knowsLanguage: ["tr", "en"],
   knowsAbout: ["Blockchain", "Smart contracts", "Solidity", "Zero-knowledge proofs", "Noir", "Ethereum", "TypeScript", "Node.js", "Backend engineering"],
-  award: "ETHGlobal Istanbul 2023, 1st place (Cryptle)",
+  award: "ETHIstanbul 2025, 1st place (Cryptle)",
   sameAs: SAME_AS,
 };
 
@@ -57,7 +57,7 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
     [`${SITE}/`]: {
       title: `${NAME} | ${ROLE}`,
       description:
-        "Umut Satır is a blockchain & fullstack engineer in Istanbul, building smart contracts, ZK circuits and backends at node101. ETHGlobal Istanbul winner.",
+        "Umut Satır is a blockchain & fullstack engineer in Istanbul, building smart contracts, ZK circuits and backends at node101. ETHIstanbul 2025 winner.",
       type: "profile",
       jsonLd: {
         "@context": "https://schema.org",

@@ -64,7 +64,7 @@ export const projects: Project[] = [
       sections: [
         { label: '§01 · THE IDEA', heading: 'Make focus feel like travel.', body: 'Pick a session length and the app assigns a route: 25 minutes is Istanbul to Sofia, 50 is Athens, 90 is Rome. Check in, tear the boarding stub, fly in real time and land to collect a stamp. A flight you do not want to abandon is a better timer than a countdown.' },
         { label: '§02 · HOW IT\'S BUILT', heading: 'Fully native.', code: ['ui       SwiftUI, Swift 6', 'map      MapKit', 'data     SwiftData', 'sync     CloudKit'], body: 'Meridian is a native macOS app: SwiftUI for the interface, MapKit for the flight path, SwiftData for sessions and stamps, and CloudKit to sync across devices.' }] },
-    { num: '07', title: 'Cryptle', glyph: 'W', bg: '#ffffff', badge: '★ 1st place', event: 'ETHGlobal Istanbul · 2023 · team of 5', short: 'An on-chain Wordle with ETH staking. Won first place at ETHGlobal Istanbul with a five-person team.', tags: ['Solidity', 'dApp', 'Staking'], github: 'https://github.com/GTU-Blockchain/cryptle-ethistanbul-2025', hasCode: true, hasCase: false }
+    { num: '07', title: 'Cryptle', glyph: 'W', bg: '#ffffff', badge: '★ 1st place', event: 'ETHIstanbul · 2025 · team of 5', short: 'An on-chain Wordle with ETH staking. Won first place at ETHIstanbul 2025 with a five-person team.', tags: ['Solidity', 'dApp', 'Staking'], github: 'https://github.com/GTU-Blockchain/cryptle-ethistanbul-2025', hasCode: true, hasCase: false }
 ];
 
 export type SkillGroup = { name: string; note: string; bg: string; line: "solid" | "dashed"; items: string[] };
@@ -73,6 +73,6 @@ export const skills: SkillGroup[] = [
         { name: 'Backend & data', note: '// daily driver', bg: '#ffe680', line: 'solid', items: ['Node.js', 'TypeScript', 'PHP', 'FastAPI', 'MongoDB', 'MySQL', 'PostgreSQL', 'Python'] },
         { name: 'Frontend', note: '// daily driver', bg: '#b5efcf', line: 'solid', items: ['React', 'Next.js', 'TypeScript'] },
         { name: 'Infra', note: '// comfortable', bg: '#b9defa', line: 'solid', items: ['Docker', 'AWS', 'Linux'] },
-        { name: 'Web3 & ZK', note: '// ships to mainnet every week', bg: '#ffc7a1', line: 'solid', items: ['o1js', 'Solidity', 'Noir', 'zk-proofs', 'Distributed systems', 'Hardhat', 'wagmi / viem'] },
+        { name: 'Web3 & ZK', note: '// the day job', bg: '#ffc7a1', line: 'solid', items: ['o1js', 'Solidity', 'Noir', 'zk-proofs', 'Distributed systems', 'Hardhat', 'wagmi / viem'] },
         { name: 'Exploring', note: '// dangerous enough to ask good questions', bg: '#fff', line: 'dashed', items: ['Rust', 'Move'] }
 ];

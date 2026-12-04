@@ -32,7 +32,7 @@ export const config = createConfig({
           walletConnect({
             projectId: WC_PROJECT_ID,
             showQrModal: false, // we draw the QR ourselves
-            metadata: { name: "umutsatir.dev", description: "Umut Satır — blockchain & fullstack engineer", url: "https://umutsatir.dev", icons: [] },
+            metadata: { name: "umutsatir.dev", description: "Umut Satır, blockchain & fullstack engineer", url: "https://umutsatir.dev", icons: [] },
           }),
         ]
       : []),

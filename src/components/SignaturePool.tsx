@@ -166,7 +166,7 @@ export default function SignaturePool({ items, total, status, onSign }: { items:
       const k = ballKey(ev.target);
       if (!k) return;
       const e = els.current.get(k)!;
-      setInfo(e.dataset.name + " · " + e.dataset.time + (e.dataset.note ? ' — "' + e.dataset.note + '"' : ""));
+      setInfo(e.dataset.name + " · " + e.dataset.time + (e.dataset.note ? ': "' + e.dataset.note + '"' : ""));
     });
 
     let raf = 0;

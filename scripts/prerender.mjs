@@ -29,7 +29,7 @@ for (const path of blogPaths) {
   const file = path === "/" ? "dist/_blog/index.html" : `dist/_blog${path}.html`;
   // data-app=blog is also set by the inline script; having it in the markup avoids a flash before it runs.
   // The worker replaces the title on real pages; this one is what the blog's 404s keep.
-  const html = page(renderBlog(path), ' data-app="blog"').replace(/<title>[^<]*<\/title>/, "<title>Blog — Umut Satır</title>");
+  const html = page(renderBlog(path), ' data-app="blog"').replace(/<title>[^<]*<\/title>/, "<title>Blog | Umut Satır</title>");
   writeFileSync(file, html);
 }
 console.log(`prerendered: / and ${blogPaths.length} blog page(s)`);

@@ -55,7 +55,7 @@ const person = {
 export function buildPages(posts: PostMeta[]): Record<string, Page> {
   const pages: Record<string, Page> = {
     [`${SITE}/`]: {
-      title: `${NAME} — ${ROLE}`,
+      title: `${NAME} | ${ROLE}`,
       description:
         "Umut Satır is a blockchain & fullstack engineer in Istanbul, building smart contracts, ZK circuits and backends at node101. ETHGlobal Istanbul winner.",
       type: "profile",
@@ -63,14 +63,14 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
         "@context": "https://schema.org",
         "@graph": [
           { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: NAME, publisher: { "@id": `${SITE}/#person` } },
-          { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: `${NAME} — ${ROLE}`, isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/#person` },
+          { "@type": "ProfilePage", "@id": `${SITE}/#profile`, url: `${SITE}/`, name: `${NAME} | ${ROLE}`, isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/#person` },
             primaryImageOfPage: { "@type": "ImageObject", url: PROFILE_IMAGE, width: 1200, height: 1200 } },
           person,
         ],
       },
     },
     [`${BLOG}/`]: {
-      title: `Blog — ${NAME}`,
+      title: `Blog | ${NAME}`,
       description: "Notes by Umut Satır on smart contracts, zero-knowledge proofs, Noir and backend engineering.",
       type: "website",
       // An empty list page is thin content: keep it out of the index until there is something to read.
@@ -79,7 +79,7 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
         "@context": "https://schema.org",
         "@type": "Blog",
         url: `${BLOG}/`,
-        name: `Blog — ${NAME}`,
+        name: `Blog | ${NAME}`,
         author: { "@type": "Person", name: NAME, url: `${SITE}/` },
       },
     },
@@ -87,7 +87,7 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
   for (const p of posts) {
     const url = `${BLOG}/${p.slug}`;
     pages[url] = {
-      title: `${p.title} — ${NAME}`,
+      title: `${p.title} | ${NAME}`,
       description: p.description,
       type: "article",
       published: p.date,

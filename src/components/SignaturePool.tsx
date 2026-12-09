@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { P, css } from "../lib/ui";
 import { signerName, timeAgo, type Signer } from "../lib/signatures";
+import { ArrowUpRight } from "./ArrowUpRight";
 
 const PALETTE = ["#ffe680", "#ffa77a", "#b5efcf", "#b9defa", "#d9ccff", "#ffc7a1"];
 
@@ -326,7 +327,7 @@ export default function SignaturePool({ items, total, status, onSign }: { items:
               { h: "transform:translate(-2px,-3px) rotate(-2deg);box-shadow:6px 7px 0 #111" },
             )}
           >
-            Sign ↗
+            Sign<ArrowUpRight />
           </button>
         </div>
       </div>

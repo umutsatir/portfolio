@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BLOG_URL } from "../lib/config";
 import { P, css } from "../lib/ui";
+import { scrollToEl, scrollToY } from "../lib/scroll";
 import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
 import { projects, skills } from "../data/work";
 import { EMAIL, aboutWords, kv, links, navTabs, timeline } from "../data/site";
 import { CaseModal, WalletModal } from "../components/Modals";
+import { ArrowUpRight } from "../components/ArrowUpRight";
 import SignaturePool, { type PoolStatus } from "../components/SignaturePool";
 import { fetchSignatures, isSigned, signAndSubmit, type Signer } from "../lib/signatures";
 import { cancelConnect, connectWallet, explain, listWallets, restoreWallet, watchWallet, type Connected, type DirWallet, type WalletOption } from "../lib/wallet";
@@ -214,8 +216,11 @@ export default function Home() {
     const show = (smooth: boolean) => {
       const id = location.pathname.slice(1);
       const el = id ? document.getElementById(id) : null;
-      if (el) el.scrollIntoView(smooth ? { behavior: "smooth" } : undefined);
-      else if (smooth) scrollTo({ top: 0, behavior: "smooth" });
+      if (el) {
+        if (smooth) scrollToEl(el);
+        else el.scrollIntoView();
+      }
+      else if (smooth) scrollToY(0);
     };
     const hash = location.hash.slice(1);
     if (hash && SECTIONS.has(hash)) history.replaceState(null, "", `/${hash}${location.search}`);
@@ -230,7 +235,10 @@ export default function Home() {
     setMenu(false);
     const path = sectionHref(id);
     if (location.pathname !== path) history.pushState(null, "", path);
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) scrollToEl(el);
+    });
   };
 
   const pickSkill = (n: number) => {
@@ -287,7 +295,7 @@ export default function Home() {
               { h: "background:#ffe680;color:#111;transform:translate(-2px,-3px);box-shadow:6px 7px 0 #111" },
             )}
           >
-            Blog ↗
+            Blog<ArrowUpRight />
           </a>
           <button
             onClick={openWallet}
@@ -331,7 +339,7 @@ export default function Home() {
           ))}
           <div className="rise-t" style={css("--i:4;--s:60ms;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px")}>
             <a href={BLOG_URL} style={css("flex:1 1 130px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:14px 18px;box-sizing:border-box;background:#111;color:#fff;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #ffe680;font:700 16px 'DM Sans',sans-serif")}>
-              Blog ↗
+              Blog<ArrowUpRight />
             </a>
             <button
               onClick={() => {
@@ -536,7 +544,7 @@ export default function Home() {
                           { h: "background:#b5efcf;color:#111;transform:translate(-2px,-3px) rotate(-2deg) scale(1.06);box-shadow:5px 6px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
                         )}
                       >
-                        Live app ↗
+                        Live app<ArrowUpRight />
                       </a>
                     )}
                     {p.hasCode && (
@@ -548,7 +556,7 @@ export default function Home() {
                           { h: "background:#d9ccff;transform:translate(-2px,-3px) rotate(-2deg) scale(1.06);box-shadow:5px 6px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
                         )}
                       >
-                        GitHub ↗
+                        GitHub<ArrowUpRight />
                       </a>
                     )}
                   </div>
@@ -646,10 +654,10 @@ export default function Home() {
           </div>
           <div style={css("margin-top:38px;display:flex;flex-wrap:wrap;gap:14px")}>
             <a href={"mailto:" + EMAIL} data-magnet className="c-btn" style={css("padding:18px 30px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:5px 5px 0 #111;font:800 20px Syne,sans-serif")}>
-              {EMAIL} ↗
+              {EMAIL}<ArrowUpRight />
             </a>
             <a href="https://cal.com/umutsatir" target="_blank" data-magnet className="c-btn" style={css("padding:18px 30px;background:#d9ccff;border:3px solid #111;border-radius:99px;box-shadow:5px 5px 0 #111;font:800 20px Syne,sans-serif")}>
-              Book a call ↗
+              Book a call<ArrowUpRight />
             </a>
           </div>
           <div style={css("margin-top:34px;display:flex;flex-wrap:wrap;gap:12px")}>

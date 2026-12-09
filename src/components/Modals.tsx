@@ -5,6 +5,7 @@ import { noteAllowed, shortAddress } from "../lib/signatures";
 import { deepLink, directoryEnabled, fetchDirectory, type DirWallet, type WalletOption } from "../lib/wallet";
 import { useEffect, useState } from "react";
 import type { Project } from "../data/work";
+import { ArrowUpRight } from "./ArrowUpRight";
 
 const MONO = "'JetBrains Mono',monospace";
 const stop = (e: React.MouseEvent) => e.stopPropagation();
@@ -104,7 +105,7 @@ export function WalletModal(p: WalletModalProps) {
             Signature accepted. <a href="#signatures" onClick={p.onDone} style={css("font-weight:700;border-bottom:2px solid #111")}>Find your ball ↓</a> And here's where to actually reach me:
           </p>
           <a href={"mailto:" + EMAIL} style={css("display:block;padding:16px 18px;background:#ffe680;border:3px solid #111;border-radius:18px;font:700 17px 'DM Sans',sans-serif;margin-bottom:12px")}>
-            {EMAIL} ↗
+            {EMAIL}<ArrowUpRight />
           </a>
           <div style={css("display:flex;gap:10px")}>
             <a href="https://github.com/umutsatir" target="_blank" style={css("flex:1;text-align:center;padding:12px;background:#ffe680;color:#111;border:3px solid #111;border-radius:14px;font-weight:700")}>GitHub</a>
@@ -236,13 +237,19 @@ export function CaseModal({ p, onClose }: { p: Project; onClose: () => void }) {
         </div>
       ))}
       {live && (
-        <a href={live} target="_blank" {...P("display:inline-block;margin:30px 12px 0 0;padding:14px 24px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;font:800 17px Syne,sans-serif", { h: "background:#b5efcf" })}>
-          Open live app ↗
+        <a href={live} target="_blank" {...P(
+          "display:inline-block;margin:30px 12px 0 0;padding:14px 24px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease,color .2s ease",
+          { h: "background:#b5efcf;transform:translate(-2px,-3px) rotate(-2deg) scale(1.05);box-shadow:6px 7px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
+        )}>
+          Open live app<ArrowUpRight />
         </a>
       )}
       {p.hasCode && (
-        <a href={p.github || "#"} target="_blank" {...P("display:inline-block;margin-top:30px;padding:14px 24px;background:#111;color:#fff;border-radius:99px;font:800 17px Syne,sans-serif", { h: "background:#ffe680;color:#111" })}>
-          View on GitHub ↗
+        <a href={p.github || "#"} target="_blank" {...P(
+          "display:inline-block;margin-top:30px;padding:14px 24px;background:#111;color:#fff;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease,color .2s ease",
+          { h: "background:#ffe680;color:#111;transform:translate(-2px,-3px) rotate(-2deg) scale(1.05);box-shadow:6px 7px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
+        )}>
+          View on GitHub<ArrowUpRight />
         </a>
       )}
     </div>

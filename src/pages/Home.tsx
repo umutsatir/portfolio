@@ -627,8 +627,8 @@ export default function Home() {
                 key={e.title}
                 data-row
                 {...P(
-                  `display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px 30px;padding:26px clamp(20px,3vw,40px);border-top:3px solid #111;background:${e.bg};transition:background .2s,padding-left .25s ${SPRING}`,
-                  { h: "background:#ffe680;padding-left:clamp(34px,4.5vw,64px)" },
+                  `display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px 30px;padding:26px clamp(20px,3vw,40px);border-top:3px solid #111;background:${e.bg};transition:background .2s,padding-left .25s ${SPRING},padding-right .25s ${SPRING}`,
+                  { h: "background:#ffe680;padding-left:clamp(34px,4.5vw,64px);padding-right:calc(2*clamp(20px,3vw,40px) - clamp(34px,4.5vw,64px))" },
                   "tl-row",
                 )}
               >

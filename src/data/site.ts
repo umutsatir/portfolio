@@ -19,15 +19,24 @@ export const kv = [
   { k: "response", v: "< 24h, usually < 2h" },
 ];
 
+// One tag + colour per kind of entry, so the same kind always looks the same.
+const kinds = {
+  work: { tag: "Work", tagBg: "#b9defa" },
+  community: { tag: "Community", tagBg: "#b5efcf" },
+  winner: { tag: "★ Winner", tagBg: "#ffe680" },
+  certified: { tag: "Certified", tagBg: "#e4d9ff" },
+  genesis: { tag: "Block #00", tagBg: "#ffc7a1" },
+} as const;
+
 export const timeline = [
-  { year: "2025", title: "Software Engineer @ node101", desc: "Web3 and zero-knowledge products, close to the infrastructure layer.", tag: "Current", bg: "#fff", tagBg: "#b5efcf" },
-  { year: "2025", title: "ETHIstanbul · RISE Chain track, 1st place", desc: "Won the RISE Chain track with Cryptle, an on-chain Wordle with ETH staking, built with a five-person team.", tag: "★ Winner", bg: "#fff", tagBg: "#ffe680" },
-  { year: "2025", title: "Zero-knowledge certifications", desc: "Fundamentals of Zero-Knowledge Proofs (Cyfrin Updraft, 2025) and zkApp Developer (Mina Protocol Mesa Trailblazers, 2026).", tag: "Certified", bg: "#fff", tagBg: "#e4d9ff" },
-  { year: "2024", title: "Software Developer @ XON", desc: "PHP backend: database design, API architecture, and large-scale system design for corporate projects.", tag: "Backend", bg: "#fff", tagBg: "#b9defa" },
-  { year: "2024", title: "Full Stack Developer @ ITU Blockchain", desc: "Built Web3 apps in the development committee: smart contract integrations and blockchain-based platforms.", tag: "Community", bg: "#fff", tagBg: "#b5efcf" },
-  { year: "2022", title: "Co-founded GTU Blockchain", desc: "Built the community from scratch, led the software committee and served on the board until 2026.", tag: "Community", bg: "#fff", tagBg: "#ffc7a1" },
-  { year: "2022", title: "Genesis", desc: "First dApps, first smart contracts. Began exploring the Ethereum ecosystem through self-directed projects.", tag: "Block #00", bg: "#fff", tagBg: "#d9ccff" },
-];
+  { year: "2025 – now", title: "Software Engineer @ node101", desc: "Web3 and zero-knowledge products, close to the infrastructure layer.", ...kinds.work },
+  { year: "2025", title: "ETHIstanbul · RISE Chain track, 1st place", desc: "Won the RISE Chain track with Cryptle, an on-chain Wordle with ETH staking, built with a five-person team.", ...kinds.winner },
+  { year: "2025", title: "Zero-knowledge certifications", desc: "Fundamentals of Zero-Knowledge Proofs (Cyfrin Updraft, 2025) and zkApp Developer (Mina Protocol Mesa Trailblazers, 2026).", ...kinds.certified },
+  { year: "2024", title: "Software Developer @ XON", desc: "PHP backend: database design, API architecture, and large-scale system design for corporate projects.", ...kinds.work },
+  { year: "2024", title: "Full Stack Developer @ ITU Blockchain", desc: "Built Web3 apps in the development committee: smart contract integrations and blockchain-based platforms.", ...kinds.community },
+  { year: "2022", title: "Co-founded GTU Blockchain", desc: "Built the community from scratch, led the software committee and served on the board until 2026.", ...kinds.community },
+  { year: "2022", title: "Genesis", desc: "First dApps, first smart contracts. Began exploring the Ethereum ecosystem through self-directed projects.", ...kinds.genesis },
+].map((e) => ({ ...e, bg: "#fff" }));
 
 export const links = [
   { label: "GitHub", href: "https://github.com/umutsatir" },

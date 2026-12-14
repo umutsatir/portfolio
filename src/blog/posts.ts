@@ -9,6 +9,7 @@ export type Meta = {
   date: string;
   tldr: string;
   excerpt: string;
+  draft?: boolean;
 };
 
 export type Post = Meta & { slug: string; Body: ComponentType<{ components?: Record<string, unknown> }> };
@@ -18,7 +19,9 @@ type Mod = { default: Post["Body"]; frontmatter: Meta };
 // Every file in src/content/posts becomes a post; the filename is the slug.
 const mods = import.meta.glob<Mod>("../content/posts/*.mdx", { eager: true });
 
+// `draft: true` posts are listed in `vite dev` only; builds replace them with an empty stub (see vite.config.ts).
 export const posts: Post[] = Object.entries(mods)
+  .filter(([, m]) => import.meta.env.DEV || !m.frontmatter.draft)
   .map(([path, m]) => ({
     ...m.frontmatter,
     date: String(m.frontmatter.date).slice(0, 10),

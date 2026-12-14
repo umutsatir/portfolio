@@ -33,6 +33,7 @@ A paragraph.
 | `hl` | no | The part of the title drawn with the **yellow highlighted box** (see below). |
 | `tag` | yes | One of `Security`, `ZK / Noir`, `Hackathon`, `Backend`, `Post-mortem`, `TIL`. Sets the chip colour and the filter. |
 | `essay` | no | `true` adds the black `ESSAY` badge. Use it for long write-ups; leave it out for short notes. |
+| `draft` | no | `true` keeps the post out of the live site. It still shows up in `pnpm dev`. Remove the line (or set `false`) to publish. |
 | `date` | yes | `YYYY-MM-DD`. Decides ordering and the day number on the timeline. |
 | `tldr` | yes | The yellow TL;DR box at the top of the post. |
 | `excerpt` | yes | One or two sentences on the list page. |
@@ -57,6 +58,10 @@ hl: "didn’t die"            # -> Reentrancy moved, [didn’t die]
 ### Adding a new tag
 
 Tags are defined in `src/blog/posts.ts` (`tags` and `tagColor`). Add the name to `tags` and a colour to `tagColor`, then use it in frontmatter. Colours that fit the design: `#ffe680` yellow, `#b5efcf` mint, `#b9defa` blue, `#ffc7a1` peach, `#e4d9ff` lilac, `#fffbea` cream.
+
+### Drafts
+
+Add `draft: true` to the frontmatter while you write. In `pnpm dev` the post appears as normal, so you can preview it. In a production build it is left out completely: not in the list, no page, not in the sitemap, and its text is not in the shipped JavaScript. To publish, delete the `draft` line and push.
 
 ## Body
 
@@ -88,7 +93,6 @@ Highlighting is automatic (Shiki, at build time) and comes from the language aft
 
 - Images: there is no styled `img`. Add an `img` entry to `components` in `src/blog/BlogPost.tsx` first.
 - Block quotes and tables fall back to browser defaults.
-- Drafts: there is no `draft` flag. Keep unfinished posts on a branch.
 
 ### Custom components
 

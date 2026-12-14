@@ -52,6 +52,29 @@ function field(src: string, key: string): string | undefined {
   return v?.replace(/^(["'])(.*)\1$/, "$2") || undefined;
 }
 
+/** `draft: true` in the frontmatter. */
+function isDraft(src: string): boolean {
+  return field(src, "draft") === "true";
+}
+
+/**
+ * Drafts (`draft: true`) show up in `vite dev` only. In a build their file is replaced by an empty MDX stub, so the
+ * text never ends up in the shipped JavaScript either; src/blog/posts.ts then drops the stub from every list.
+ */
+function hideDrafts(): Plugin {
+  return {
+    name: "hide-drafts",
+    apply: "build",
+    enforce: "pre",
+    load(id) {
+      const path = id.split("?")[0];
+      if (!path.endsWith(".mdx") || !path.includes("/content/posts/")) return null;
+      if (!isDraft(readFileSync(path, "utf8"))) return null;
+      return "---\ndraft: true\n---\n";
+    },
+  };
+}
+
 /**
  * Emits dist/seo.json (title, description, Open Graph, JSON-LD per real page) from shared/seo.ts plus one
  * entry per src/content/posts/*.mdx. The Cloudflare worker serves only these URLs with 200, injects their
@@ -65,8 +88,9 @@ function seo(): Plugin {
       const dir = "src/content/posts";
       const posts = readdirSync(dir)
         .filter((f) => f.endsWith(".mdx"))
-        .map((f) => {
-          const src = readFileSync(`${dir}/${f}`, "utf8");
+        .map((f) => ({ f, src: readFileSync(`${dir}/${f}`, "utf8") }))
+        .filter(({ src }) => !isDraft(src))
+        .map(({ f, src }) => {
           return {
             slug: f.slice(0, -4),
             title: field(src, "title") ?? f.slice(0, -4),
@@ -107,6 +131,7 @@ export default defineConfig({
   envPrefix: ["VITE_", "WALLETCONNECT_"],
   plugins: [
     apiDev(),
+    hideDrafts(),
     seo(),
     {
       enforce: "pre",

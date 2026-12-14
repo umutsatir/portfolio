@@ -456,8 +456,15 @@ export default function Home() {
             <div
               style={css(`margin-top:30px;padding:20px 24px;background:#fff;border:3px solid #111;border-radius:22px;box-shadow:6px 6px 0 #111;min-height:86px;animation:${aboutAnim} .4s cubic-bezier(.3,1.5,.5,1) both;transition:background .3s ease`)}
             >
-              <div style={css(`font:700 12px ${MONO};color:#6d3fd6;letter-spacing:.08em`)}>{aboutCur.label}</div>
-              <div style={css("margin-top:8px;font-size:17px;line-height:1.55;font-weight:500")}>{aboutCur.d}</div>
+              {/* every description is stacked invisibly in the same cell, so the card is always as tall as the longest one */}
+              <div style={css("display:grid")}>
+                {[aboutCur, ...aboutWords.map((w) => ({ label: w.t.toUpperCase(), d: w.d })), { label: "", d: "The highlighted words are the short version. Point at one for the story behind it." }].map((c, i) => (
+                  <div key={i} aria-hidden={i > 0 || undefined} style={css(`grid-area:1/1;${i > 0 ? "visibility:hidden;pointer-events:none;" : ""}`)}>
+                    <div style={css(`font:700 12px ${MONO};color:#6d3fd6;letter-spacing:.08em`)}>{c.label || "\u00a0"}</div>
+                    <div style={css("margin-top:8px;font-size:17px;line-height:1.55;font-weight:500")}>{c.d}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <div style={css("display:flex;justify-content:center;min-width:0;padding-top:70px")}>

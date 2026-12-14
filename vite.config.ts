@@ -79,6 +79,29 @@ function seo(): Plugin {
   };
 }
 
+type MdNode = { type: string; value?: string; children?: MdNode[] };
+
+/**
+ * Remark plugin: computes the reading time and adds it to the post's frontmatter as `mins`, so posts never
+ * set it by hand. Prose counts in full, code blocks at half weight (people read code slower per word but skim
+ * a lot of it), at 200 words per minute, minimum 1.
+ */
+function remarkReadingTime() {
+  return (tree: MdNode) => {
+    let words = 0;
+    let yaml: MdNode | undefined;
+    const walk = (n: MdNode) => {
+      if (n.type === "yaml") yaml = n;
+      else if (n.type === "text" || n.type === "inlineCode") words += (n.value ?? "").split(/\s+/).filter(Boolean).length;
+      else if (n.type === "code") words += (n.value ?? "").split(/\s+/).filter(Boolean).length / 2;
+      n.children?.forEach(walk);
+    };
+    walk(tree);
+    const mins = Math.max(1, Math.ceil(words / 200));
+    if (yaml) yaml.value = `${yaml.value ?? ""}\nmins: ${mins}`;
+  };
+}
+
 export default defineConfig({
   // Besides VITE_*, expose WALLETCONNECT_* to the browser: the WalletConnect project id is public by design.
   envPrefix: ["VITE_", "WALLETCONNECT_"],
@@ -88,7 +111,7 @@ export default defineConfig({
     {
       enforce: "pre",
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: "frontmatter" }]],
+        remarkPlugins: [remarkFrontmatter, remarkReadingTime, [remarkMdxFrontmatter, { name: "frontmatter" }]],
         // Code blocks are highlighted at build time from the fence language (```solidity). Noir has no bundled grammar; it reads like Rust.
         rehypePlugins: [[rehypeShiki, { theme: "tokyo-night", langAlias: { noir: "rust" }, addLanguageClass: true, fallbackLanguage: "text" }]],
         providerImportSource: undefined,

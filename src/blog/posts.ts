@@ -5,7 +5,7 @@ export type Meta = {
   hl: string;
   tag: string;
   essay?: boolean;
-  mins: number;
+  mins: number; // computed at build time by remarkReadingTime (vite.config.ts)
   date: string;
   tldr: string;
   excerpt: string;

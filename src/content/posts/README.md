@@ -15,7 +15,6 @@ title: "Unconstrained is not free"
 hl: "not free"
 tag: "ZK / Noir"
 essay: true
-mins: 9
 date: 2026-10-14
 tldr: "If you didn’t constrain it, the prover can lie."
 excerpt: "Shown on the list page under the title."
@@ -34,10 +33,11 @@ A paragraph.
 | `hl` | no | The part of the title drawn with the **yellow highlighted box** (see below). |
 | `tag` | yes | One of `Security`, `ZK / Noir`, `Hackathon`, `Backend`, `Post-mortem`, `TIL`. Sets the chip colour and the filter. |
 | `essay` | no | `true` adds the black `ESSAY` badge. Use it for long write-ups; leave it out for short notes. |
-| `mins` | yes | Number shown as "N min read". Written by hand. |
 | `date` | yes | `YYYY-MM-DD`. Decides ordering and the day number on the timeline. |
 | `tldr` | yes | The yellow TL;DR box at the top of the post. |
 | `excerpt` | yes | One or two sentences on the list page. |
+
+"N min read" is computed automatically from the post body (200 words per minute, code blocks count half, minimum 1). Do not write a `mins` field.
 
 Quote any value containing `:` or `"`. Use the curly apostrophe `’` for a nicer look, but keep it identical in `title` and `hl`.
 

@@ -7,7 +7,6 @@ import { StrictMode, Suspense, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import Home from "./pages/Home";
-import CaseStudy, { cases, findCase } from "./pages/CaseStudy";
 import { BlogRoutes } from "./blog/BlogApp";
 import { posts } from "./blog/posts";
 import { takePseudoCss } from "./lib/ui";
@@ -24,9 +23,6 @@ const shell = (page: ReactNode) => {
 };
 
 export const renderHome = () => shell(<Home />);
-
-export const caseSlugs = cases.map((p) => p.slug);
-export const renderCase = (slug: string) => shell(<CaseStudy p={findCase(slug)!} />);
 
 export const renderBlog = (path: string) =>
   shell(

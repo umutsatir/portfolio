@@ -10,8 +10,7 @@
  *    in the HTML itself, so crawlers and link previews see them without running JS.
  *  - each host gets its own robots.txt and sitemap.xml.
  * The real pages and their metadata are dist/seo.json, generated at build time (shared/seo.ts).
- * HTML is prerendered (scripts/prerender.mjs): dist/index.html is the site, dist/work/* the case studies,
- * dist/_blog/* the blog.
+ * HTML is prerendered (scripts/prerender.mjs): dist/index.html is the site, dist/_blog/* the blog.
  * The /api handlers are the same Web-standard (Request) => Response functions used in dev.
  */
 import * as sign from "../api/sign.js";
@@ -52,14 +51,11 @@ const SECTION_PATH = /^\/(about|work|experience|contact)$/;
 /**
  * Addresses from earlier versions of the site, now home sections:
  * v2 had /about, /contact, /work/<slug>; v1 (Next.js) had /en|tr/about, /projects/<slug>.
- * A slug that has a case study today goes to (or stays on) /work/<slug>, any other one to /work.
  * Also /index.html -> / (the asset handler would answer a temporary 307).
  * Returns the new path, or null when the path is current (or not a legacy one).
  */
-function legacyPath(path: string, pages: Record<string, Page>): string | null {
+function legacyPath(path: string): string | null {
   const p = path.replace(/\/index\.html$/, "/").replace(/^\/(en|tr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
-  const slug = /^\/(?:work|projects)\/([^/]+)$/.exec(p)?.[1];
-  if (slug && pages[`https://${ROOT}/work/${slug}`]) return path === `/work/${slug}` ? null : `/work/${slug}`;
   const m = /^\/(about|contact)$/.exec(p) ?? /^\/(work|projects)(?:\/.*)?$/.exec(p);
   const to = m ? `/${m[1] === "projects" ? "work" : m[1]}` : p === "/" ? "/" : null;
   return to === path ? null : to;
@@ -76,7 +72,7 @@ export default {
     }
 
     if (url.hostname === ROOT || local) {
-      const to = legacyPath(url.pathname, await knownPages(env, url.origin));
+      const to = legacyPath(url.pathname);
       if (to) return redirect(`${url.origin}${to}`);
     }
 

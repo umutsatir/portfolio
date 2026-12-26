@@ -1,7 +1,6 @@
 /**
  * Runs after `vite build` + `vite build --ssr`: puts the rendered HTML of each page into #root.
  *   dist/index.html            site home (umutsatir.dev/)
- *   dist/work/<slug>.html      case studies (umutsatir.dev/work/<slug>)
  *   dist/_blog/index.html      blog list (blog.umutsatir.dev/)
  *   dist/_blog/<slug>.html     blog posts (blog.umutsatir.dev/<slug>)
  * The worker serves the _blog files for the blog host and 404s them anywhere else.
@@ -9,7 +8,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const { renderHome, renderCase, caseSlugs, renderBlog, blogPaths } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
+const { renderHome, renderBlog, blogPaths } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
 
 const template = readFileSync("dist/index.html", "utf8");
 const ROOT = '<div id="root"></div>';
@@ -24,9 +23,6 @@ const page = ({ html, css }, attrs = "") =>
 
 writeFileSync("dist/index.html", page(renderHome()));
 
-mkdirSync("dist/work", { recursive: true });
-for (const slug of caseSlugs) writeFileSync(`dist/work/${slug}.html`, page(renderCase(slug)));
-
 rmSync("dist/_blog", { recursive: true, force: true });
 mkdirSync("dist/_blog");
 for (const path of blogPaths) {
@@ -36,4 +32,4 @@ for (const path of blogPaths) {
   const html = page(renderBlog(path), ' data-app="blog"').replace(/<title>[^<]*<\/title>/, "<title>Blog · Umut Satır</title>");
   writeFileSync(file, html);
 }
-console.log(`prerendered: /, ${caseSlugs.length} case studies and ${blogPaths.length} blog page(s)`);
+console.log(`prerendered: / and ${blogPaths.length} blog page(s)`);

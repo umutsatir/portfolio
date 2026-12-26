@@ -6,18 +6,9 @@ import "./styles.css";
 
 initPressFx();
 
-// One bundle graph, three lazy chunks: the blog (blog.<domain>, or /blog in dev), the case studies
-// (/work/<slug>) and the one-page site. Links between them are normal page loads.
-const caseSlug = /^\/work\/([a-z0-9-]+)\/?$/.exec(location.pathname)?.[1];
-const App = lazy(async () => {
-  if (IS_BLOG) return import("./blog/BlogApp");
-  if (caseSlug) {
-    const { default: CaseStudy, findCase } = await import("./pages/CaseStudy");
-    const p = findCase(caseSlug);
-    if (p) return { default: () => <CaseStudy p={p} /> };
-  }
-  return import("./pages/Home");
-});
+// Two apps, one bundle graph: the blog (blog.<domain>, or /blog in dev) and the site.
+// Each is its own lazy chunk so the site never ships the blog's posts.
+const App = lazy(() => (IS_BLOG ? import("./blog/BlogApp") : import("./pages/Home")));
 
 const app = (
   <StrictMode>

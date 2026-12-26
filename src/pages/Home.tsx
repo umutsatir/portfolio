@@ -657,6 +657,13 @@ export default function Home() {
                 <div>
                   <div style={css("font:800 clamp(22px,2.4vw,32px)/1.05 Syne,sans-serif;letter-spacing:-.03em")}>{e.title}</div>
                   <p style={css("margin:8px 0 0;max-width:660px;font-size:16px;line-height:1.55")}>{e.desc}</p>
+                  {e.points && (
+                    <ul style={css("margin:10px 0 0;padding-left:20px;max-width:640px;font-size:16px;line-height:1.55;list-style:disc")}>
+                      {e.points.map((t) => (
+                        <li key={t} style={css("margin-top:4px")}>{t}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <div style={css(`align-self:start;padding:5px 12px;border:2px solid #111;border-radius:99px;font:700 11px ${MONO};text-transform:uppercase;letter-spacing:.06em;background:${e.tagBg}`)} className="tl-tag">{e.tag}</div>
               </div>

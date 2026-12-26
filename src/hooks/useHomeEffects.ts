@@ -1,9 +1,6 @@
 import { useEffect, useRef } from "react";
 
 type Opts = {
-  skillCount: number;
-  skUser: React.RefObject<boolean>;
-  setSk: (f: (n: number) => number) => void;
   setActive: (id: string) => void;
 };
 
@@ -17,16 +14,14 @@ export const resetChips = () =>
 
 /**
  * Imperative page effects, ported 1:1 from the design's componentDidMount:
- * sticker dragging, skill auto-rotate, text scramble/decrypt, hero spotlight,
+ * sticker dragging, text scramble/decrypt, hero spotlight,
  * card tilt, magnetic buttons, scroll-velocity marquee, scroll-spy, progress
  * bar and the reveal-on-scroll observers.
  */
-export function useHomeEffects({ skillCount, skUser, setSk, setActive }: Opts) {
+export function useHomeEffects({ setActive }: Opts) {
   const activeRef = useRef("");
   const setActiveRef = useRef(setActive);
-  const setSkRef = useRef(setSk);
   setActiveRef.current = setActive;
-  setSkRef.current = setSk;
 
   useEffect(() => {
     const d = document;
@@ -50,7 +45,6 @@ export function useHomeEffects({ skillCount, skUser, setSk, setActive }: Opts) {
       c.style.zIndex = "5";
       c.style.scale = "1.12";
       c.style.boxShadow = "8px 9px 0 #111";
-      skUser.current = true;
     });
     on(d, "pointermove", (e) => {
       if (!drag) return;
@@ -69,15 +63,6 @@ export function useHomeEffects({ skillCount, skUser, setSk, setActive }: Opts) {
     };
     on(d, "pointerup", drop);
     on(d, "pointercancel", drop);
-
-    // ---- skills auto-rotate until the visitor touches them
-    const ski = setInterval(() => {
-      if (!skUser.current) {
-        setSkRef.current((s) => (s + 1) % skillCount);
-        resetChips();
-      }
-    }, 4500);
-    cl.push(() => clearInterval(ski));
 
     const bar = d.querySelector<HTMLElement>("[data-bar]");
 
@@ -265,6 +250,5 @@ export function useHomeEffects({ skillCount, skUser, setSk, setActive }: Opts) {
     });
 
     return () => cl.forEach((f) => f());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skillCount]);
+  }, []);
 }

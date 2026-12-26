@@ -5,7 +5,7 @@ import { scrollToEl, scrollToY } from "../lib/scroll";
 import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
 import { useCardStack } from "../hooks/useCardStack";
 import { projects, skills } from "../data/work";
-import { CALL_URL, CV_URL, EMAIL, LINKEDIN_URL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
+import { CALL_URL, CV_URL, EMAIL, LINKEDIN_URL, SHOW_BLOG, aboutWords, kv, links, marquee, navTabs, timeline } from "../data/site";
 import { WalletModal } from "../components/Modals";
 import { ArrowUpRight } from "../components/ArrowUpRight";
 import SignaturePool, { type PoolStatus } from "../components/SignaturePool";
@@ -182,11 +182,10 @@ export default function Home() {
       setBusy(false);
     }
   };
-  const skUser = useRef(false);
 
   const cardsRef = useRef<HTMLDivElement>(null);
   useCardStack(cardsRef);
-  useHomeEffects({ skillCount: skills.length, skUser, setSk, setActive });
+  useHomeEffects({ setActive });
 
   // Sticker collage scale: continuous with the viewport; on phones it fills the width under the copy (CSS reads --hz)
   useEffect(() => {
@@ -245,7 +244,6 @@ export default function Home() {
 
   const pickSkill = (n: number) => {
     setSk(n);
-    skUser.current = true;
     resetChips();
   };
 
@@ -433,8 +431,14 @@ export default function Home() {
 
       <div style={css("background:#ffe680;border-block:3px solid #111;overflow:hidden;white-space:nowrap;padding:16px 0")}>
         <div data-marquee data-dir="-1" style={css("display:inline-flex;font:800 30px Syne,sans-serif;letter-spacing:-.02em;will-change:transform")}>
-          <span>NODE.JS ★ TYPESCRIPT ★ PHP ★ POSTGRESQL ★ MONGODB ★ DOCKER ★ AWS ★ REACT ★ NEXT.JS ★ SOLIDITY ★ ZK ★&nbsp;</span>
-          <span>NODE.JS ★ TYPESCRIPT ★ PHP ★ POSTGRESQL ★ MONGODB ★ DOCKER ★ AWS ★ REACT ★ NEXT.JS ★ SOLIDITY ★ ZK ★&nbsp;</span>
+          {/* two identical halves for the loop; each repeats the list so one half is wider than any screen */}
+          {[0, 1].map((half) => (
+            <span key={half} aria-hidden={half > 0 || undefined}>
+              {[...marquee, ...marquee].map((t, i) => (
+                <span key={i} aria-hidden={i >= marquee.length || undefined}>{t.toUpperCase()} ★&nbsp;</span>
+              ))}
+            </span>
+          ))}
         </div>
       </div>
 

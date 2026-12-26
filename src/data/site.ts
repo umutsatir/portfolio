@@ -21,6 +21,9 @@ export const aboutWords: AboutWord[] = [
   { t: "XON", bg: "#b9defa", pre: " Before that, ", after: ": PHP, databases and APIs at scale.", d: "Over a year of PHP backend work: database design, API architecture and large-scale system design for corporate projects. The foundation for everything on-chain." },
 ];
 
+/** The scrolling band under the hero. */
+export const marquee = ["RISE Chain track 1st place at ETHIstanbul 2025", "ETHGlobal Cannes 2026", "node101", "co-founded GTU Blockchain"];
+
 export const kv = [
   { k: "status", v: "online · Istanbul, TR · UTC+3" },
   { k: "education", v: "BSc Computer Engineering · GTU, class of 2027" },
@@ -34,7 +37,6 @@ const kinds = {
   community: { tag: "Community", tagBg: "#b5efcf" },
   winner: { tag: "★ Winner", tagBg: "#ffe680" },
   certified: { tag: "Certified", tagBg: "#e4d9ff" },
-  genesis: { tag: "Block #00", tagBg: "#ffc7a1" },
 } as const;
 
 export const timeline = [
@@ -44,7 +46,6 @@ export const timeline = [
   { year: "2024", title: "Software Developer @ XON", desc: "PHP backend: database design, API architecture, and large-scale system design for corporate projects.", ...kinds.work },
   { year: "2024", title: "Full Stack Developer @ ITU Blockchain", desc: "Built Web3 apps in the development committee: smart contract integrations and blockchain-based platforms.", ...kinds.community },
   { year: "2022", title: "Co-founded GTU Blockchain", desc: "Built the community from scratch, led the software committee and served on the board until 2026.", ...kinds.community },
-  { year: "2022", title: "Genesis", desc: "First dApps, first smart contracts. Began exploring the Ethereum ecosystem through self-directed projects.", ...kinds.genesis },
 ].map((e) => ({ ...e, bg: "#fff" }));
 
 export const links = [

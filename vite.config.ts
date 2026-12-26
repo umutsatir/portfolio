@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { buildPages } from "./shared/seo.ts";
+import { projects } from "./src/data/work.ts";
 import mdx from "@mdx-js/rollup";
 import rehypeShiki from "@shikijs/rehype";
 import remarkFrontmatter from "remark-frontmatter";
@@ -77,7 +78,7 @@ function hideDrafts(): Plugin {
 
 /**
  * Emits dist/seo.json (title, description, Open Graph, JSON-LD per real page) from shared/seo.ts plus one
- * entry per src/content/posts/*.mdx. The Cloudflare worker serves only these URLs with 200, injects their
+ * entry per case study (src/data/work.ts) and per src/content/posts/*.mdx. The Cloudflare worker serves only these URLs with 200, injects their
  * <head> tags, and builds each host's robots.txt and sitemap.xml from it; any other path gets a 404.
  */
 function seo(): Plugin {
@@ -98,7 +99,8 @@ function seo(): Plugin {
             date: field(src, "date")?.slice(0, 10),
           };
         });
-      this.emitFile({ type: "asset", fileName: "seo.json", source: JSON.stringify(buildPages(posts)) });
+      const cases = projects.filter((p) => p.hasCase).map((p) => ({ slug: p.slug, title: p.title, description: p.short, github: p.hasCode ? p.github : undefined }));
+      this.emitFile({ type: "asset", fileName: "seo.json", source: JSON.stringify(buildPages(posts, cases)) });
     },
   };
 }

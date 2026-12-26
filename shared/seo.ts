@@ -26,6 +26,8 @@ export const SAME_AS = [
 
 export type PostMeta = { slug: string; title: string; description: string; date?: string };
 
+export type CaseMeta = { slug: string; title: string; description: string; github?: string };
+
 export type Page = {
   title: string;
   description: string;
@@ -33,6 +35,8 @@ export type Page = {
   /** Kept reachable (200) but out of the index and the sitemap. */
   noindex?: boolean;
   published?: string;
+  /** Link preview image (1200x630). Default: OG_IMAGE. */
+  image?: { url: string; alt: string };
   jsonLd: object;
 };
 
@@ -56,7 +60,7 @@ const person = {
   sameAs: SAME_AS,
 };
 
-export function buildPages(posts: PostMeta[]): Record<string, Page> {
+export function buildPages(posts: PostMeta[], cases: CaseMeta[] = []): Record<string, Page> {
   const pages: Record<string, Page> = {
     [`${SITE}/`]: {
       title: `${NAME} · ${ROLE}`,
@@ -88,6 +92,38 @@ export function buildPages(posts: PostMeta[]): Record<string, Page> {
       },
     },
   };
+  for (const c of cases) {
+    const url = `${SITE}/work/${c.slug}`;
+    const image = `${SITE}/og/${c.slug}.png`;
+    pages[url] = {
+      title: `${c.title} case study · ${NAME}`,
+      description: c.description,
+      type: "article",
+      image: { url: image, alt: `${c.title}, a project by ${NAME}` },
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: NAME, item: `${SITE}/` },
+              { "@type": "ListItem", position: 2, name: c.title, item: url },
+            ],
+          },
+          {
+            "@type": c.github ? "SoftwareSourceCode" : "CreativeWork",
+            name: c.title,
+            description: c.description,
+            url,
+            mainEntityOfPage: url,
+            image,
+            ...(c.github && { codeRepository: c.github }),
+            author: { "@type": "Person", "@id": `${SITE}/#person`, name: NAME, url: `${SITE}/` },
+          },
+        ],
+      },
+    };
+  }
   for (const p of posts) {
     const url = `${BLOG}/${p.slug}`;
     pages[url] = {
@@ -127,6 +163,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /** The <head> tags for one page (title is set separately). */
 export function headTags(url: string, p: Page): string {
+  const image = p.image ?? { url: OG_IMAGE, alt: `${NAME}, ${ROLE}` };
   const tags = [
     `<meta name="description" content="${esc(p.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
@@ -137,10 +174,10 @@ export function headTags(url: string, p: Page): string {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(p.title)}" />`,
     `<meta property="og:description" content="${esc(p.description)}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${image.url}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${NAME}, ${ROLE}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(image.alt)}" />`,
     p.type === "profile" ? `<meta property="profile:first_name" content="Umut" /><meta property="profile:last_name" content="Satır" />` : "",
     p.published ? `<meta property="article:published_time" content="${p.published}" />` : "",
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -148,7 +185,7 @@ export function headTags(url: string, p: Page): string {
     `<meta name="twitter:creator" content="${X_HANDLE}" />`,
     `<meta name="twitter:title" content="${esc(p.title)}" />`,
     `<meta name="twitter:description" content="${esc(p.description)}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<meta name="twitter:image" content="${image.url}" />`,
     `<script type="application/ld+json">${JSON.stringify(p.jsonLd).replace(/</g, "\\u003c")}</script>`,
   ];
   return tags.filter(Boolean).join("\n    ");

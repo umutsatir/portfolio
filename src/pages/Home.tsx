@@ -6,7 +6,7 @@ import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
 import { useCardStack } from "../hooks/useCardStack";
 import { projects, skills } from "../data/work";
 import { CALL_URL, CV_URL, EMAIL, LINKEDIN_URL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
-import { CaseModal, WalletModal } from "../components/Modals";
+import { WalletModal } from "../components/Modals";
 import { ArrowUpRight } from "../components/ArrowUpRight";
 import SignaturePool, { type PoolStatus } from "../components/SignaturePool";
 import { fetchSignatures, isSigned, signAndSubmit, type Signer } from "../lib/signatures";
@@ -20,14 +20,13 @@ const tabRot = [-1.5, 1, -1, 1.5];
 const SECTIONS = new Set<string>(navTabs.map(([id]) => id));
 const sectionHref = (id: string) => (SECTIONS.has(id) ? `/${id}` : "/");
 
-type Modal = null | "wallet" | "case";
+type Modal = null | "wallet";
 
 export default function Home() {
   const [active, setActive] = useState("");
   const [modal, setModal] = useState<Modal>(null);
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
-  const [ci, setCi] = useState(0);
   const [sk, setSk] = useState(0);
   const [ah, setAh] = useState(-1);
   const [menu, setMenu] = useState(false);
@@ -539,18 +538,15 @@ export default function Home() {
                   </div>
                   <div className="pc-btns" style={css("margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;font-weight:700;font-size:15px")}>
                     {p.hasCase && (
-                      <button
-                        onClick={() => {
-                          setCi(i);
-                          setModal("case");
-                        }}
+                      <a
+                        href={`/work/${p.slug}`}
                         {...P(
-                          "cursor:pointer;padding:9px 16px;background:#ffe680;border:3px solid #111;border-radius:99px;font:700 14px 'DM Sans',sans-serif;color:#111;box-shadow:3px 3px 0 #111;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease,color .2s ease;",
+                          "padding:9px 16px;background:#ffe680;border:3px solid #111;border-radius:99px;font:700 14px 'DM Sans',sans-serif;color:#111;box-shadow:3px 3px 0 #111;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease,color .2s ease;",
                           { h: "background:#ffa77a;color:#111;transform:translate(-2px,-3px) rotate(-2deg) scale(1.06);box-shadow:5px 6px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
                         )}
                       >
                         Case study →
-                      </button>
+                      </a>
                     )}
                     {p.live && (
                       <a
@@ -714,7 +710,6 @@ export default function Home() {
           {modal === "wallet" && (
             <WalletModal step={step} wallets={wallets} wcUri={wcUri} onBack={back} dirWallet={dirWallet} onPickDir={pickDir} address={account?.address ?? null} note={note} busy={busy} error={error} alreadySigned={already} onPick={pick} onNote={setNote} onSign={sign} onDisconnect={disconnectWallet} onDone={() => setModal(null)} />
           )}
-          {modal === "case" && <CaseModal p={projects[ci]} onClose={() => setModal(null)} />}
         </div>
       )}
     </div>

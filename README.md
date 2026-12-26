@@ -39,7 +39,7 @@ Sticky notes / cite / highlight / PNG capture on post pages is the design's `blo
 
 ## Editing the site
 
-- **CV**: put the file at `public/cv.pdf`. The CV buttons (header, phone menu, contact) show up on the next build or dev-server start.
+- **CV**: put the file at `public/cv.pdf`. The CV buttons (header, phone menu) show up on the next build or dev-server start.
 - **Blog link**: `SHOW_BLOG` in `src/data/site.ts`.
 - **Contact address**: `shared/contact.ts`.
 - **Projects**: `src/data/work.ts`, in display order. `image` is the card screenshot (`public/shots/<slug>.webp`, about 1000x460); without it the card shows `glyph`.

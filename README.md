@@ -37,6 +37,14 @@ Paragraph. Fenced blocks (```solidity / noir / sql) get the design's code card.
 
 Sticky notes / cite / highlight / PNG capture on post pages is the design's `blog-tools.js`, unchanged.
 
+## Editing the site
+
+- **CV**: put the file at `public/cv.pdf`. The CV buttons (header, phone menu, contact) show up on the next build or dev-server start.
+- **Blog link**: `SHOW_BLOG` in `src/data/site.ts`.
+- **Contact address**: `shared/contact.ts`.
+- **Projects**: `src/data/work.ts`, in display order. `image` is the card screenshot (`public/shots/<slug>.webp`, about 1000x460); without it the card shows `glyph`.
+- **Case studies**: every project with `hasCase: true` gets a page at `/work/<slug>`, prerendered to `dist/work/<slug>.html`, with its link preview image at `public/og/<slug>.png` (1200x630).
+
 ## Signature wall
 
 Wallet signatures are verified by `api/sign.ts` and stored in Supabase. Setup, env vars, moderation: see `supabase/README.md`.

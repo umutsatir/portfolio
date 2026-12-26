@@ -518,7 +518,11 @@ export default function Home() {
             {projects.map((p, i) => (
               <article key={p.num} data-tilt style={css("display:flex;flex-direction:column;background:#fffbea;color:#111;border:3px solid #111;border-radius:28px;overflow:hidden;box-shadow:9px 9px 0 #111;transition:transform .18s ease-out;will-change:transform")}>
                 <div style={css(`height:180px;background-color:${p.bg};border-bottom:3px solid #111;position:relative;display:grid;place-items:center;background-image:radial-gradient(rgba(17,17,17,.2) 2px,transparent 2.5px);background-size:22px 22px`)}>
-                  <span style={css("font:800 clamp(40px,4.4vw,62px)/1 Syne,sans-serif;letter-spacing:-.05em;padding:6px 18px;background:#fff;border:3px solid #111;border-radius:18px;box-shadow:5px 5px 0 #111;transform:rotate(-3deg)")}>{p.glyph}</span>
+                  {p.image ? (
+                    <img src={p.image.src} alt={p.image.alt} width={1000} height={460} loading="lazy" draggable={false} style={css("position:absolute;left:22px;right:22px;top:26px;width:calc(100% - 44px);height:calc(100% - 26px);box-sizing:border-box;object-fit:cover;object-position:50% 0;background:#fff;border:3px solid #111;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:5px 0 0 #111")} />
+                  ) : (
+                    <span style={css("font:800 clamp(40px,4.4vw,62px)/1 Syne,sans-serif;letter-spacing:-.05em;padding:6px 18px;background:#fff;border:3px solid #111;border-radius:18px;box-shadow:5px 5px 0 #111;transform:rotate(-3deg)")}>{p.glyph}</span>
+                  )}
                   <span style={css(`position:absolute;left:14px;top:14px;padding:5px 12px;background:#111;color:#fff;border-radius:99px;font:700 11px ${MONO};text-transform:uppercase;letter-spacing:.06em`)}>{p.badge}</span>
                 </div>
                 <div style={css("padding:24px 26px 26px;display:flex;flex-direction:column;flex:1")}>
@@ -554,7 +558,7 @@ export default function Home() {
                           { h: "background:#b5efcf;color:#111;transform:translate(-2px,-3px) rotate(-2deg) scale(1.06);box-shadow:5px 6px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
                         )}
                       >
-                        Live app<ArrowUpRight />
+                        {p.liveLabel ?? "Live app"}<ArrowUpRight />
                       </a>
                     )}
                     {p.hasCode && (

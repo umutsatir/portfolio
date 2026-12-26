@@ -241,7 +241,7 @@ export function CaseModal({ p, onClose }: { p: Project; onClose: () => void }) {
           "display:inline-block;margin:30px 12px 0 0;padding:14px 24px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s ease,background .2s ease,color .2s ease",
           { h: "background:#b5efcf;transform:translate(-2px,-3px) rotate(-2deg) scale(1.05);box-shadow:6px 7px 0 #111", a: "transform:translate(2px,2px) scale(.98);box-shadow:0 0 0 #111" },
         )}>
-          Open live app<ArrowUpRight />
+          {p.liveLabel ?? "Open live app"}<ArrowUpRight />
         </a>
       )}
       {p.hasCode && (

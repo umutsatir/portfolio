@@ -3,6 +3,7 @@ import { BLOG_URL } from "../lib/config";
 import { P, css } from "../lib/ui";
 import { scrollToEl, scrollToY } from "../lib/scroll";
 import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
+import { useCardStack } from "../hooks/useCardStack";
 import { projects, skills } from "../data/work";
 import { CALL_URL, CV_URL, EMAIL, LINKEDIN_URL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
 import { CaseModal, WalletModal } from "../components/Modals";
@@ -184,6 +185,8 @@ export default function Home() {
   };
   const skUser = useRef(false);
 
+  const cardsRef = useRef<HTMLDivElement>(null);
+  useCardStack(cardsRef);
   useHomeEffects({ skillCount: skills.length, skUser, setSk, setActive });
 
   // Sticker collage scale: continuous with the viewport; on phones it fills the width under the copy (CSS reads --hz)
@@ -257,7 +260,7 @@ export default function Home() {
   const idx = String(sk + 1).padStart(2, "0") + " / " + String(skills.length).padStart(2, "0");
 
   return (
-    <div style={css("min-height:100vh;overflow:hidden;position:relative")}>
+    <div className="page" style={css("min-height:100vh;position:relative")}>
       <div data-bar style={css("position:fixed;top:0;left:0;height:5px;width:0;z-index:1100;background:#ffe680;border-bottom:2px solid #111")} />
 
       <header className="hdr" style={css("position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px clamp(14px,3vw,36px);pointer-events:none")}>
@@ -514,10 +517,10 @@ export default function Home() {
             <div style={css(`font:700 13px ${MONO};text-transform:uppercase;letter-spacing:.08em;color:#111`)}>/ selected work</div>
             <h2 style={css("margin:12px 0 0;font:800 clamp(42px,6.4vw,100px)/.95 Syne,sans-serif;letter-spacing:-.045em")}>Things I've built</h2>
           </div>
-          <div style={css("display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:30px")}>
+          <div ref={cardsRef} className="pcards" style={css("display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:30px")}>
             {projects.map((p, i) => (
-              <article key={p.num} data-tilt style={css("display:flex;flex-direction:column;background:#fffbea;color:#111;border:3px solid #111;border-radius:28px;overflow:hidden;box-shadow:9px 9px 0 #111;transition:transform .18s ease-out;will-change:transform")}>
-                <div style={css(`height:180px;background-color:${p.bg};border-bottom:3px solid #111;position:relative;display:grid;place-items:center;background-image:radial-gradient(rgba(17,17,17,.2) 2px,transparent 2.5px);background-size:22px 22px`)}>
+              <article key={p.num} data-tilt className="pc" style={css(`--n:${i};--rest:${projects.length - 1 - i};display:flex;flex-direction:column;background:#fffbea;color:#111;border:3px solid #111;border-radius:28px;overflow:hidden;box-shadow:9px 9px 0 #111;transition:transform .18s ease-out;will-change:transform`)}>
+                <div className="pc-top" style={css(`height:180px;background-color:${p.bg};border-bottom:3px solid #111;position:relative;display:grid;place-items:center;background-image:radial-gradient(rgba(17,17,17,.2) 2px,transparent 2.5px);background-size:22px 22px`)}>
                   {p.image ? (
                     <img src={p.image.src} alt={p.image.alt} width={1000} height={460} loading="lazy" draggable={false} style={css("position:absolute;left:22px;right:22px;top:26px;width:calc(100% - 44px);height:calc(100% - 26px);box-sizing:border-box;object-fit:cover;object-position:50% 0;background:#fff;border:3px solid #111;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:5px 0 0 #111")} />
                   ) : (
@@ -525,16 +528,16 @@ export default function Home() {
                   )}
                   <span style={css(`position:absolute;left:14px;top:14px;padding:5px 12px;background:#111;color:#fff;border-radius:99px;font:700 11px ${MONO};text-transform:uppercase;letter-spacing:.06em`)}>{p.badge}</span>
                 </div>
-                <div style={css("padding:24px 26px 26px;display:flex;flex-direction:column;flex:1")}>
+                <div className="pc-body" style={css("padding:24px 26px 26px;display:flex;flex-direction:column;flex:1")}>
                   <div style={css(`font:700 12px ${MONO};color:#6d3fd6;text-transform:uppercase;letter-spacing:.05em`)}>{p.event}</div>
-                  <h3 style={css("margin:8px 0 0;font:800 30px/1 Syne,sans-serif;letter-spacing:-.03em")}>{p.title}</h3>
-                  <p style={css("margin:12px 0 0;font-size:15.5px;line-height:1.55;flex:1")}>{p.short}</p>
-                  <div style={css("margin-top:16px;display:flex;flex-wrap:wrap;gap:7px")}>
+                  <h3 className="pc-title" style={css("margin:8px 0 0;font:800 30px/1 Syne,sans-serif;letter-spacing:-.03em")}>{p.title}</h3>
+                  <p className="pc-short" style={css("margin:12px 0 0;font-size:15.5px;line-height:1.55;flex:1")}>{p.short}</p>
+                  <div className="pc-tags" style={css("margin-top:16px;display:flex;flex-wrap:wrap;gap:7px")}>
                     {p.tags.map((t) => (
                       <span key={t} style={css(`padding:4px 10px;border:2px solid #111;border-radius:99px;font:700 11.5px ${MONO}`)}>{t}</span>
                     ))}
                   </div>
-                  <div style={css("margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;font-weight:700;font-size:15px")}>
+                  <div className="pc-btns" style={css("margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;font-weight:700;font-size:15px")}>
                     {p.hasCase && (
                       <button
                         onClick={() => {

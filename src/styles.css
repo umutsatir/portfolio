@@ -90,6 +90,26 @@ html[data-app=blog] input::placeholder{color:var(--ink)}
   .hdr{padding:12px 14px!important;align-items:center!important}
   .hdr>a{padding:6px 14px!important;font-size:19px!important}
 }
+/* clip, not hidden: a hidden box is a scroll container and would switch off the cards' position:sticky */
+.page{overflow:hidden;overflow:clip}
+/* project cards on phones: compact, and pinned under the header one on top of the other. `.stack` is set by
+   useCardStack only when every card fits the screen; without it they are a plain list. */
+@media (max-width:720px){
+  .pc-top{height:clamp(112px,30vw,170px)!important}
+  .pc-body{padding:14px 16px 16px!important}
+  .pc-body>div:first-child{font-size:11px!important}
+  .pc-title{font-size:25px!important;margin-top:5px!important}
+  .pc-short{font-size:14px!important;line-height:1.42!important;margin-top:8px!important}
+  .pc-tags{margin-top:10px!important;gap:5px!important}
+  .pc-tags span{font-size:10.5px!important;padding:3px 7px!important}
+  .pc-btns{margin-top:12px!important;gap:6px!important}
+  .pc-btns>*{font-size:min(13px,3.35vw)!important;padding:10px 8px!important;white-space:nowrap}
+  .pcards.stack{display:flow-root!important}
+  .pcards.stack::after{content:"";display:block;height:80px} /* the finished pile stays put for a moment */
+  .pcards.stack>.pc{position:sticky;top:calc(66px + var(--n)*12px);min-height:var(--card-h);box-sizing:border-box;
+    /* cards higher in the pile keep room for the strips below them, so the whole pile scrolls away together */
+    margin-bottom:calc(16px + var(--rest)*12px);transform:none!important}
+}
 @media (max-width:1343px){
   .hero{min-height:0!important;align-content:start!important;padding-top:120px!important;padding-bottom:70px!important}
 }

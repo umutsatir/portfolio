@@ -117,6 +117,9 @@ html[data-app=blog] input::placeholder{color:var(--ink)}
   .hero-art{width:600px;height:430px;min-height:0;zoom:var(--hz,.59);margin-top:10px}
   .hero-h1{font-size:calc((100vw - 40px) / 9.9)!important}
   .hero-copy p{font-size:17px!important}
+  /* both hero buttons on one row */
+  .hero-copy p+div{gap:10px!important}
+  .hero-copy p+div>a{padding:14px 18px!important;font-size:min(15px,4vw)!important}
 }
 @media (max-width:600px){
   #about{padding-top:70px!important;padding-bottom:50px!important}

@@ -327,7 +327,7 @@ export default function SignaturePool({ items, total, status, connected, signed,
               { h: "transform:translate(-2px,-3px) rotate(-2deg);box-shadow:6px 7px 0 #111" },
             )}
           >
-            {signed ? "Connected ✓" : connected ? <>Sign<ArrowUpRight /></> : <>Connect wallet &amp; sign<ArrowUpRight /></>}
+            {signed ? "Connected ✓" : connected ? <>Sign<ArrowUpRight /></> : "Connect wallet"}
           </button>
         </div>
       </div>

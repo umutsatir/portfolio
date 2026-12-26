@@ -4,7 +4,7 @@ import { P, css } from "../lib/ui";
 import { scrollToEl, scrollToY } from "../lib/scroll";
 import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
 import { projects, skills } from "../data/work";
-import { CV_URL, EMAIL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
+import { CALL_URL, CV_URL, EMAIL, LINKEDIN_URL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
 import { CaseModal, WalletModal } from "../components/Modals";
 import { ArrowUpRight } from "../components/ArrowUpRight";
 import SignaturePool, { type PoolStatus } from "../components/SignaturePool";
@@ -662,13 +662,31 @@ export default function Home() {
             <br />
             <span style={css("display:inline-block;margin-top:8px;padding:0 .14em;background:#ffe680;border:3px solid #111;border-radius:.2em;transform:rotate(-1.5deg);box-shadow:6px 6px 0 #111")}>Let's ship it.</span>
           </div>
-          <div style={css("margin-top:38px;display:flex;flex-wrap:wrap;gap:14px")}>
-            <a href={"mailto:" + EMAIL} data-magnet className="c-btn" style={css("padding:18px 30px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:5px 5px 0 #111;font:800 20px Syne,sans-serif")}>
-              {EMAIL}<ArrowUpRight />
-            </a>
-            <a href="https://cal.com/umutsatir" target="_blank" data-magnet className="c-btn" style={css("padding:18px 30px;background:#d9ccff;border:3px solid #111;border-radius:99px;box-shadow:5px 5px 0 #111;font:800 20px Syne,sans-serif")}>
-              Book a call<ArrowUpRight />
-            </a>
+          <div style={css("margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px")}>
+            <div className="c-path" style={css("padding:26px 28px 30px;background:#b9defa;border:3px solid #111;border-radius:26px;box-shadow:5px 5px 0 #111")}>
+              <h3 style={css("margin:0 0 18px;font:800 clamp(22px,2vw,28px)/1.1 Syne,sans-serif;letter-spacing:-.03em")}>Hiring?</h3>
+              <div style={css("display:flex;flex-wrap:wrap;gap:14px")}>
+                {CV_URL && (
+                  <a href={CV_URL} target="_blank" data-magnet className="c-btn" style={css("padding:14px 22px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif")}>
+                    CV<ArrowUpRight />
+                  </a>
+                )}
+                <a href={LINKEDIN_URL} target="_blank" data-magnet className="c-btn" style={css("padding:14px 22px;background:#fff;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif")}>
+                  LinkedIn<ArrowUpRight />
+                </a>
+              </div>
+            </div>
+            <div className="c-path" style={css("padding:26px 28px 30px;background:#d9ccff;border:3px solid #111;border-radius:26px;box-shadow:5px 5px 0 #111")}>
+              <h3 style={css("margin:0 0 18px;font:800 clamp(22px,2vw,28px)/1.1 Syne,sans-serif;letter-spacing:-.03em")}>Need something built?</h3>
+              <div style={css("display:flex;flex-wrap:wrap;gap:14px")}>
+                <a href={CALL_URL} target="_blank" data-magnet className="c-btn" style={css("padding:14px 22px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif")}>
+                  Book a call<ArrowUpRight />
+                </a>
+                <a href={"mailto:" + EMAIL} data-magnet className="c-btn" style={css("padding:14px 22px;background:#fff;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 17px Syne,sans-serif")}>
+                  {EMAIL}<ArrowUpRight />
+                </a>
+              </div>
+            </div>
           </div>
           <div style={css("margin-top:34px;display:flex;flex-wrap:wrap;gap:12px")}>
             {links.map((l) => (

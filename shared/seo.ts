@@ -4,6 +4,8 @@
  * <title>, description, canonical, Open Graph and JSON-LD for these URLs, and 404 for everything else.
  */
 
+import { EMAIL } from "./contact.js";
+
 export const SITE = "https://umutsatir.dev";
 export const BLOG = "https://blog.umutsatir.dev";
 export const NAME = "Umut Satır";
@@ -41,6 +43,7 @@ const person = {
   alternateName: ["Umut Satir", "umutsatir"],
   url: `${SITE}/`,
   image: PROFILE_IMAGE,
+  email: `mailto:${EMAIL}`,
   jobTitle: ROLE,
   description: "Blockchain and fullstack engineer building smart contracts, zero-knowledge circuits and backends.",
   worksFor: { "@type": "Organization", name: "node101", url: "https://node101.io" },

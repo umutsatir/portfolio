@@ -1,4 +1,7 @@
-export const EMAIL = "umutstr54@gmail.com";
+export { EMAIL } from "../../shared/contact";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/umutsatir";
+export const CALL_URL = "https://cal.com/umutsatir";
 
 /** Blog links (header, phone menu). Set to true when the first post is live. */
 export const SHOW_BLOG = false;
@@ -46,10 +49,8 @@ export const timeline = [
 
 export const links = [
   { label: "GitHub", href: "https://github.com/umutsatir" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/umutsatir" },
   { label: "X · @umut_satir", href: "https://twitter.com/umut_satir" },
   { label: "Telegram", href: "https://t.me/umutsatir" },
-  { label: "cal.com/umutsatir", href: "https://cal.com/umutsatir" },
 ];
 
 export const navTabs = [

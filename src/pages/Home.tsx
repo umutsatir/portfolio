@@ -705,7 +705,7 @@ export default function Home() {
       {modal && (
         <div onClick={() => setModal(null)} style={css("position:fixed;inset:0;z-index:2000;background:rgba(26,11,59,.6);display:grid;place-items:center;padding:20px;overflow:auto;overscroll-behavior:contain")}>
           {modal === "wallet" && (
-            <WalletModal step={step} wallets={wallets} wcUri={wcUri} onBack={back} dirWallet={dirWallet} onPickDir={pickDir} address={account?.address ?? null} note={note} busy={busy} error={error} alreadySigned={already} onPick={pick} onNote={setNote} onSign={sign} onDisconnect={disconnectWallet} onDone={() => setModal(null)} />
+            <WalletModal step={step} wallets={wallets} wcUri={wcUri} onBack={back} dirWallet={dirWallet} onPickDir={pickDir} address={account?.address ?? null} note={note} busy={busy} error={error} alreadySigned={already} onPick={pick} onNote={setNote} onSign={sign} onDisconnect={disconnectWallet} onDone={() => setModal(null)} onClose={() => setModal(null)} />
           )}
           {modal === "case" && <CaseModal p={projects[ci]} onClose={() => setModal(null)} />}
         </div>

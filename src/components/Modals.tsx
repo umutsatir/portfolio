@@ -33,7 +33,7 @@ export type WalletModalProps = {
 };
 
 export function WalletModal(p: WalletModalProps) {
-  const title = "padding-right:56px;font:800 32px/1 Syne,sans-serif;letter-spacing:-.03em";
+  const title = "padding-right:40px;font:800 min(32px,7.8vw)/1 Syne,sans-serif;letter-spacing:-.03em";
   return (
     <div onClick={stop} style={css("width:min(480px,100%);max-height:min(92vh,calc(100dvh - 40px));overflow-y:auto;padding:28px;background:#fff;border:3px solid #111;border-radius:30px;box-shadow:10px 10px 0 #111;animation:pop .25s ease-out;box-sizing:border-box")}>
       <CloseButton onClose={p.onClose} />
@@ -68,7 +68,8 @@ export function WalletModal(p: WalletModalProps) {
       )}
       {p.step === 3 && (
         <div>
-          <div style={css(title)}>{p.dirWallet ? `Open ${p.dirWallet.name}` : "Scan with your wallet"}</div>
+          {/* wallet names can be one long word: smaller on phones, so it stays clear of the close button */}
+          <div style={css(title + ";font-size:min(32px,6vw);overflow-wrap:anywhere")}>{p.dirWallet ? `Open ${p.dirWallet.name}` : "Scan with your wallet"}</div>
           <p style={css("margin:10px 0 16px;font-size:15px;line-height:1.5")}>{p.dirWallet ? `On your phone, tap the button. On a computer, scan the code with ${p.dirWallet.name}.` : "Open your wallet app, scan the code and approve the connection."} You'll only sign a message.</p>
           <div style={css("display:grid;place-items:center;width:240px;height:240px;margin:0 auto;background:#fff;border:3px solid #111;border-radius:20px;box-shadow:5px 5px 0 #111")}>
             {p.wcUri ? <Qr value={p.wcUri} /> : <span style={css("font:500 13px 'JetBrains Mono',monospace")}>preparing the code…</span>}
@@ -192,10 +193,11 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-/** Stays in the dialog's top right corner while its content scrolls. Takes no height, so titles need room on their right. */
+/** Stays in the dialog's top right corner while its content scrolls. Takes no height, so titles need room on their right.
+ *  The sticky offset counts from inside the dialog's padding, hence the negative top. */
 function CloseButton({ onClose }: { onClose: () => void }) {
   return (
-    <div style={css("position:sticky;top:16px;z-index:5;height:0;display:flex;justify-content:flex-end")}>
+    <div style={css("position:sticky;top:-12px;z-index:5;height:0;margin:-10px -10px 10px 0;display:flex;justify-content:flex-end")}>
       <button
         onClick={onClose}
         aria-label="Close"

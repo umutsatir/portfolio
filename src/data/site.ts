@@ -1,5 +1,11 @@
 export const EMAIL = "umutstr54@gmail.com";
 
+/** Blog links (header, phone menu). Set to true when the first post is live. */
+export const SHOW_BLOG = false;
+
+/** The CV button appears once public/cv.pdf exists (checked at build / dev-server start, see vite.config.ts). */
+export const CV_URL = __HAS_CV__ ? "/cv.pdf" : null;
+
 export type AboutWord = { t: string; bg: string; pre: string; after: string; d: string };
 
 export const aboutWords: AboutWord[] = [

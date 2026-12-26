@@ -50,7 +50,7 @@ export type PoolStatus = "loading" | "ok" | "offline";
  * The signature pool: one ball per signer, falling under gravity, colliding, draggable and throwable.
  * Physics is ported from the design (4 sub-steps, 5 contact iterations, restitution .8-.85).
  */
-export default function SignaturePool({ items, total, status, onSign }: { items: Signer[]; total: number; status: PoolStatus; onSign: () => void }) {
+export default function SignaturePool({ items, total, status, connected, signed, onSign }: { items: Signer[]; total: number; status: PoolStatus; connected: boolean; signed: boolean; onSign: () => void }) {
   const poolRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLSpanElement>(null);
   const infoBoxRef = useRef<HTMLDivElement>(null);
@@ -327,7 +327,7 @@ export default function SignaturePool({ items, total, status, onSign }: { items:
               { h: "transform:translate(-2px,-3px) rotate(-2deg);box-shadow:6px 7px 0 #111" },
             )}
           >
-            Sign<ArrowUpRight />
+            {signed ? "Connected ✓" : connected ? <>Sign<ArrowUpRight /></> : <>Connect wallet &amp; sign<ArrowUpRight /></>}
           </button>
         </div>
       </div>

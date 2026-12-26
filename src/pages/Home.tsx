@@ -4,7 +4,7 @@ import { P, css } from "../lib/ui";
 import { scrollToEl, scrollToY } from "../lib/scroll";
 import { useHomeEffects, resetChips } from "../hooks/useHomeEffects";
 import { projects, skills } from "../data/work";
-import { EMAIL, aboutWords, kv, links, navTabs, timeline } from "../data/site";
+import { CV_URL, EMAIL, SHOW_BLOG, aboutWords, kv, links, navTabs, timeline } from "../data/site";
 import { CaseModal, WalletModal } from "../components/Modals";
 import { ArrowUpRight } from "../components/ArrowUpRight";
 import SignaturePool, { type PoolStatus } from "../components/SignaturePool";
@@ -287,25 +287,30 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <div className="rise-t hdr-right" style={css("pointer-events:auto;flex:none;display:flex;align-items:center;gap:14px;--i:2")}>
-          <a
-            href={BLOG_URL}
-            {...P(
-              `flex:none;padding:10px 18px;background:#111;color:#fff;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #ffe680;font:700 14px 'DM Sans',sans-serif;transition:transform .2s ${SPRING},box-shadow .2s,background .15s,color .15s`,
-              { h: "background:#ffe680;color:#111;transform:translate(-2px,-3px);box-shadow:6px 7px 0 #111" },
-            )}
-          >
-            Blog<ArrowUpRight />
-          </a>
-          <button
-            onClick={openWallet}
-            {...P(
-              `pointer-events:auto;flex:none;cursor:pointer;padding:10px 18px;background:#ffe680;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;font:700 14px 'DM Sans',sans-serif;color:#111;transform:rotate(2deg);transition:transform .2s ${SPRING},box-shadow .2s,background .15s`,
-              { h: "background:#fff;transform:rotate(-2deg) scale(1.08);box-shadow:6px 7px 0 #111" },
-            )}
-          >
-            {account || done ? "Connected ✓" : "Connect wallet"}
-          </button>
+        <div className="rise-t hdr-right" style={css("pointer-events:auto;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:132px;--i:2")}>
+          {SHOW_BLOG && (
+            <a
+              href={BLOG_URL}
+              {...P(
+                `flex:none;padding:10px 18px;background:#111;color:#fff;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #ffe680;font:700 14px 'DM Sans',sans-serif;transition:transform .2s ${SPRING},box-shadow .2s,background .15s,color .15s`,
+                { h: "background:#ffe680;color:#111;transform:translate(-2px,-3px);box-shadow:6px 7px 0 #111" },
+              )}
+            >
+              Blog<ArrowUpRight />
+            </a>
+          )}
+          {CV_URL && (
+            <a
+              href={CV_URL}
+              target="_blank"
+              {...P(
+                `flex:none;padding:10px 18px;background:#ffe680;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;font:700 14px 'DM Sans',sans-serif;color:#111;transform:rotate(2deg);transition:transform .2s ${SPRING},box-shadow .2s,background .15s`,
+                { h: "background:#fff;transform:rotate(-2deg) scale(1.08);box-shadow:6px 7px 0 #111" },
+              )}
+            >
+              CV<ArrowUpRight />
+            </a>
+          )}
         </div>
         <button
           onClick={() => setMenu((m) => !m)}
@@ -338,18 +343,16 @@ export default function Home() {
             </a>
           ))}
           <div className="rise-t" style={css("--i:4;--s:60ms;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px")}>
-            <a href={BLOG_URL} style={css("flex:1 1 130px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:14px 18px;box-sizing:border-box;background:#111;color:#fff;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #ffe680;font:700 16px 'DM Sans',sans-serif")}>
-              Blog<ArrowUpRight />
-            </a>
-            <button
-              onClick={() => {
-                setMenu(false);
-                openWallet();
-              }}
-              style={css("flex:1 1 130px;cursor:pointer;min-height:60px;padding:14px 18px;box-sizing:border-box;background:#ffe680;color:#111;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111;font:700 16px 'DM Sans',sans-serif")}
-            >
-              {account || done ? "Connected ✓" : "Connect wallet"}
-            </button>
+            {SHOW_BLOG && (
+              <a href={BLOG_URL} style={css("flex:1 1 130px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:14px 18px;box-sizing:border-box;background:#111;color:#fff;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #ffe680;font:700 16px 'DM Sans',sans-serif")}>
+                Blog<ArrowUpRight />
+              </a>
+            )}
+            {CV_URL && (
+              <a href={CV_URL} target="_blank" style={css("flex:1 1 130px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:14px 18px;box-sizing:border-box;background:#ffe680;color:#111;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111;font:700 16px 'DM Sans',sans-serif")}>
+                CV<ArrowUpRight />
+              </a>
+            )}
           </div>
         </div>
       )}
@@ -386,7 +389,7 @@ export default function Home() {
               See my work ↓
             </a>
             <a href="/contact" onClick={goTo("contact")} data-magnet style={css("padding:16px 26px;background:#fff;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font-weight:700;font-size:16px")}>
-              Say hi
+              Work with me
             </a>
           </div>
           </div>
@@ -622,7 +625,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SignaturePool items={pool.items} total={pool.total} status={pool.status} onSign={openWallet} />
+      <SignaturePool items={pool.items} total={pool.total} status={pool.status} connected={!!account} signed={done} onSign={openWallet} />
 
       <section id="experience" style={css("max-width:1380px;margin:0 auto;padding:100px clamp(18px,4vw,52px) 110px")}>
         <div data-reveal>

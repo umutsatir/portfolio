@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { buildPages } from "./shared/seo.ts";
@@ -127,6 +127,8 @@ function remarkReadingTime() {
 }
 
 export default defineConfig({
+  // The CV buttons only render when the file is there (src/data/site.ts).
+  define: { __HAS_CV__: JSON.stringify(existsSync("public/cv.pdf")) },
   // Besides VITE_*, expose WALLETCONNECT_* to the browser: the WalletConnect project id is public by design.
   envPrefix: ["VITE_", "WALLETCONNECT_"],
   plugins: [

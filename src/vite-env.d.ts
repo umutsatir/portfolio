@@ -8,3 +8,6 @@ declare module "*.mdx" {
 }
 
 declare module "*/blog-tools.js";
+
+/** Whether public/cv.pdf exists (defined in vite.config.ts). */
+declare const __HAS_CV__: boolean;

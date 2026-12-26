@@ -392,11 +392,11 @@ export default function Home() {
           </div>
         </div>
         <div className="rise-t hero-art" style={css("--i:4")}>
-          <div style={css("position:absolute;left:0;top:0;width:min(60%,360px);padding:20px;background:#fff;border:3px solid #111;border-radius:26px;box-shadow:8px 8px 0 #111;transform:rotate(-5deg);animation:bob1 5s ease-in-out infinite")}>
+          <div className="art-solidity" style={css("position:absolute;left:0;top:0;width:min(60%,360px);padding:20px;background:#fff;border:3px solid #111;border-radius:26px;box-shadow:8px 8px 0 #111;transform:rotate(-5deg);animation:bob1 5s ease-in-out infinite")}>
             <div style={css("font:700 12px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;opacity:.6")}>pragma solidity ^0.8</div>
             <div style={css("margin-top:8px;font:800 28px/1.05 Syne,sans-serif;letter-spacing:-.03em")}>Code that holds money should be boring.</div>
           </div>
-          <div style={css("position:absolute;right:0;top:28%;width:min(48%,300px);padding:20px;background:#ffe680;color:#111;border:3px solid #111;border-radius:26px;box-shadow:8px 8px 0 #111;transform:rotate(6deg);animation:bob2 6s ease-in-out infinite .6s")}>
+          <div className="art-gm" style={css("position:absolute;right:0;top:28%;width:min(48%,300px);padding:20px;background:#ffe680;color:#111;border:3px solid #111;border-radius:26px;box-shadow:8px 8px 0 #111;transform:rotate(6deg);animation:bob2 6s ease-in-out infinite .6s")}>
             <div style={css("font:800 25px/1.05 Syne,sans-serif")}>
               gm.
               <br />

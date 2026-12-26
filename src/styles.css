@@ -48,7 +48,17 @@ html[data-app=blog] input::placeholder{color:var(--ink)}
    scales continuously with the viewport (--hz, set in Home); only on phones does it stack under the copy */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px 40px;align-items:center}
 .hero-art{position:relative;height:min(560px,92vw);min-height:440px;min-width:0}
-@media (min-width:1344px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1344px){
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr));--fs:clamp(44px,6.4vw,112px)}
+  /* The two top cards are pinned to the "blockchains" box: they bite its edge but never reach the letters, even at the
+     lowest/highest point of their bob. --fs is the headline's font size; the word is 9.43em wide, so its right end sits
+     at 9.43em - 100% - 40px from this column's left edge, and its middle at 222px - .47em from the top.
+     White card: over the low letters ("ns") only, where the box has free space above them. Yellow: over the right edge. */
+  .art-solidity{left:calc(7.53*var(--fs) - 100% - 40px)!important;top:calc(38px - .845*var(--fs))!important}
+  .art-gm{right:auto!important;left:calc(9.43*var(--fs) - 100% - 46px)!important;top:calc(227px - .47*var(--fs))!important}
+  /* hovering the word tilts and grows it: lift it above the cards meanwhile */
+  .hero-h1 [data-decrypt]:hover{position:relative;z-index:2}
+}
 @media (min-width:520px) and (max-width:1343px){
   .hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"badge badge" "h1 h1" "copy art";gap:0 clamp(16px,3vw,40px);align-content:center;align-items:start}
   .hero-left{display:contents}

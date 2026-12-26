@@ -39,17 +39,13 @@ const kinds = {
 } as const;
 
 export const timeline = [
-  { year: "2025 – now", title: "Software Engineer @ node101", desc: "Zero-knowledge and blockchain products, mostly on the backend.", points: [
-    "ZK circuits, verification flows and the services that keep them running.",
-    "Validatier, built with Cosmos Labs: a public indexer that tracks where Cosmos Hub validators send their rewards.",
-    "For Validatier, synced every Cosmos Hub block into a custom minimal archive, so it runs without a full state archive node.",
-  ], ...kinds.work },
+  { year: "2025 – now", title: "Software Engineer @ node101", desc: "Zero-knowledge circuits, verification flows and a blockchain indexer, plus the backend services that keep them running.", ...kinds.work },
   { year: "2025", title: "ETHIstanbul · RISE Chain track, 1st place", desc: "Won the RISE Chain track with Cryptle, an on-chain Wordle with ETH staking, built with a five-person team.", ...kinds.winner },
   { year: "2025", title: "Zero-knowledge certifications", desc: "Fundamentals of Zero-Knowledge Proofs (Cyfrin Updraft, 2025) and zkApp Developer (Mina Protocol Mesa Trailblazers, 2026).", ...kinds.certified },
   { year: "2024", title: "Software Developer @ XON", desc: "PHP backend: database design, API architecture, and large-scale system design for corporate projects.", ...kinds.work },
   { year: "2024", title: "Full Stack Developer @ ITU Blockchain", desc: "Built Web3 apps in the development committee: smart contract integrations and blockchain-based platforms.", ...kinds.community },
   { year: "2022", title: "Co-founded GTU Blockchain", desc: "Built the community from scratch, led the software committee and served on the board until 2026.", ...kinds.community },
-].map((e): typeof e & { bg: string; points?: string[] } => ({ ...e, bg: "#fff" }));
+].map((e) => ({ ...e, bg: "#fff" }));
 
 export const links = [
   { label: "GitHub", href: "https://github.com/umutsatir" },

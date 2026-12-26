@@ -56,8 +56,8 @@ html[data-app=blog] input::placeholder{color:var(--ink)}
      White card: over the low letters ("ns") only, where the box has free space above them. Yellow: over the right edge. */
   .art-solidity{left:calc(7.53*var(--fs) - 100% - 40px)!important;top:calc(38px - .845*var(--fs))!important}
   .art-gm{right:auto!important;left:calc(9.43*var(--fs) - 100% - 46px)!important;top:calc(227px - .47*var(--fs))!important}
-  /* hovering the word tilts and grows it: lift it above the cards meanwhile */
-  .hero-h1 [data-decrypt]:hover{position:relative;z-index:2}
+  /* hovering the word tilts and grows it: it stays under the cards, so slide it away from them to keep the letters clear */
+  .hero-h1 [data-decrypt]:hover{transform:translate(-.2em,.04em) rotate(1.5deg) scale(1.04)!important}
 }
 @media (min-width:520px) and (max-width:1343px){
   .hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"badge badge" "h1 h1" "copy art";gap:0 clamp(16px,3vw,40px);align-content:center;align-items:start}

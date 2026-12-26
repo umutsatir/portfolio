@@ -325,9 +325,15 @@ export default function SignaturePool({ items, total, status, connected, signed,
             {...P(
               "position:absolute;right:clamp(12px,1.8vw,22px);bottom:clamp(12px,1.8vw,20px);z-index:4;cursor:pointer;padding:12px 20px;background:#ffe680;color:#111;border:3px solid #111;border-radius:99px;box-shadow:4px 4px 0 #111;font:800 16px Syne,sans-serif;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s",
               { h: "transform:translate(-2px,-3px) rotate(-2deg);box-shadow:6px 7px 0 #111" },
+              "pool-btn",
             )}
           >
-            {signed ? "Connected ✓" : connected ? <>Sign<ArrowUpRight /></> : "Connect wallet"}
+            {signed ? "Connected ✓" : connected ? <>Sign<ArrowUpRight /></> : (
+              <>
+                <span className="pool-btn-long">Connect wallet</span>
+                <span className="pool-btn-short">Sign<ArrowUpRight /></span>
+              </>
+            )}
           </button>
         </div>
       </div>

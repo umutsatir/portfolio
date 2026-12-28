@@ -11,8 +11,8 @@ export const CV_URL = __HAS_CV__ ? "/cv.pdf" : null;
 export type AboutWord = { t: string; bg: string; pre: string; after: string; d: string };
 
 export const aboutWords: AboutWord[] = [
-  { t: "blockchain", bg: "#b9defa", pre: "I'm Umut Satır, a ", after: " &", d: "Smart contracts in Solidity, ZK circuits in Noir, shipped to mainnet and testnets. I care about the boring parts: state, ordering, failure modes." },
-  { t: "fullstack", bg: "#b5efcf", pre: " ", after: "", d: "Node, TypeScript, FastAPI and React. Backend-heavy by habit, but I build the whole thing so the product works end to end." },
+  { t: "blockchain", bg: "#b9defa", pre: "I'm Umut Satır, a ", after: " &", d: "Smart contracts in Solidity, ZK circuits in o1js, shipped to mainnet and testnets. Lately I write Jolt too. I care about the boring parts: state, ordering, failure modes." },
+  { t: "fullstack", bg: "#b5efcf", pre: " ", after: "", d: "Node, TypeScript, React and Next.js, with MongoDB and MySQL behind them. Backend-heavy by habit, but I build the whole thing so the product works end to end." },
   { t: "node101", bg: "#ffe680", pre: " engineer at ", after: "", d: "Software engineer since 2025, building zero-knowledge and blockchain products close to the infrastructure layer." },
   { t: "ETHIstanbul", bg: "#ffc7a1", pre: ". I won the RISE Chain track at ", after: "", d: "First place in the RISE Chain track at ETHIstanbul 2025 with Cryptle, an on-chain Wordle with ETH staking, built with a team of five." },
   { t: "ZK systems", bg: "#e4d9ff", pre: ", built ", after: "", d: "A capstone system with eligibility proven by a ZK-SNARK Merkle proof, because elections deserve secret ballots. 31 passing tests." },

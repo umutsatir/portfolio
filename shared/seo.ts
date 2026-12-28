@@ -51,7 +51,7 @@ const person = {
   homeLocation: { "@type": "Place", name: "Istanbul, Türkiye" },
   nationality: "Turkish",
   knowsLanguage: ["tr", "en"],
-  knowsAbout: ["Blockchain", "Smart contracts", "Solidity", "Zero-knowledge proofs", "Noir", "Ethereum", "TypeScript", "Node.js", "Backend engineering"],
+  knowsAbout: ["Blockchain", "Smart contracts", "Solidity", "Zero-knowledge proofs", "o1js", "Jolt", "Noir", "Ethereum", "TypeScript", "Node.js", "Backend engineering"],
   award: "ETHIstanbul 2025, 1st place in the RISE Chain track (Cryptle)",
   sameAs: SAME_AS,
 };
